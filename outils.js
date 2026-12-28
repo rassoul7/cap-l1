@@ -1,7 +1,7 @@
 'use strict';
 const D=JSON.parse((document.getElementById('donnees')||{textContent:'{}'}).textContent),$=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const mem={lire(){try{return JSON.parse(localStorage.getItem(D.cle))||{}}catch(e){return{}}},ecrire(o){try{localStorage.setItem(D.cle,JSON.stringify(o))}catch(e){}}};
+const mem={lire(){try{return JSON.parse(localStorage.getItem(D.cle))||{}}catch(e){return{}}},ecrire(o){try{localStorage.setItem(D.cle,JSON.stringify(o))}catch(e){}dispatchEvent(new Event('capl1'))}};
 const etat=Object.assign({faits:[],score:null},mem.lire());
 function poser(e,a={},k=[]){for(const[n,v]of Object.entries(a)){if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else if(n==='html')e.innerHTML=v;else if(n.startsWith('aria-')?v!=null:v!==false&&v!=null)e.setAttribute(n,v)}e.append(...k.flat().filter(x=>x!=null));return e}
 const h=(t,a,...k)=>poser(document.createElement(t),a,k),v=(t,a,...k)=>poser(document.createElementNS('http://www.w3.org/2000/svg',t),a,k);
@@ -26,7 +26,8 @@ function qcm(q,fin){const d=dit(),z=h('div',{class:'choix'});melange(q.c.map((t,
 // cartes : boîte de 0 à 5, et jour où la carte doit revenir
 const range=(c,def)=>{try{return JSON.parse(localStorage.getItem(c))||def}catch(e){return def}},garde=(c,o)=>{try{localStorage.setItem(c,JSON.stringify(o))}catch(e){}};
 const JOURS=[0,1,3,7,14,30],jour=()=>Math.floor(Date.now()/864e5),cleCarte=q=>{let x=5381;for(const c of q)x=(x*33^c.charCodeAt(0))>>>0;return x.toString(36)};
-function noter(q,ok){const m=range('capl1:cartes',{}),k=cleCarte(q),b=ok?Math.min(5,(m[k]?m[k][0]:0)+1):0;m[k]=[b,jour()+JOURS[b]];garde('capl1:cartes',m)}
+function noter(q,ok){const m=range('capl1:cartes',{}),k=cleCarte(q),b=ok?Math.min(5,(m[k]?m[k][0]:0)+1):0;m[k]=[b,jour()+JOURS[b]];garde('capl1:cartes',m);dispatchEvent(new Event('capl1'))}
+function noterCalcul(t){const m=range('capl1:calculs',{});if((m[t]||0)<5){m[t]=(m[t]||0)+1;garde('capl1:calculs',m);dispatchEvent(new Event('capl1'))}}
 
 const W={
 elements(w){const m=[['Équipements','Sans équipements, personne ne parle et personne n’écoute.'],['Supports','Sans support, le message n’a pas de chemin.'],['Protocoles','Sans règles communes, les machines reçoivent du signal mais ne se comprennent pas.']],on=[true,true,true],d=dit(),r=h('div',{class:'rang'});
@@ -102,10 +103,10 @@ exos(w,types){const G={...EXOS,
  cables(){const n=ent(5,20);return{q:`Combien de câbles pour relier ${n} machines en maillage complet ?`,r:n*(n-1)/2,e:`${n} × ${n-1} ÷ 2 = ${n*(n-1)/2}.`,p:[[n*(n-1),'Tu as oublié de diviser par 2.'],[n*(n+1)/2,'C’est N − 1, pas N + 1.']]}},
  switchs(){let a,b,q,H;do{a=ent(15,110);b=ent(1,5);q=un([24,48]);H=a+b}while(H%(q-1)===0);const r=Math.ceil(H/(q-1));return{q:`Une salle a ${a} PC et ${b} imprimante${b>1?'s':''}. Combien de commutateurs de ${q} ports ?`,r,e:`${H} hôtes ÷ ${q-1} = ${nb(H/(q-1))}, donc ${r}.`,p:[[r-1,'Pense à arrondir au-dessus, et au port de la liaison montante.']]}},
  double(){let a,b,H;do{a=ent(8,40);b=ent(1,4);H=a*2+b}while(H%23===0);const r=Math.ceil(H/23);return{q:`${a} agents ont 2 cartes réseau chacun, et il y a ${b} imprimante${b>1?'s':''}. Combien de commutateurs de 24 ports ?`,r,e:`${a} × 2 + ${b} = ${H} hôtes, puis ${H} ÷ 23 = ${nb(H/23)}, donc ${r}.`,p:[[Math.ceil((a+b)/23),'Une carte réseau = un hôte. Chaque agent compte pour 2.']]}}};
- const L=types.split(',');let k=0,serie=0;const pose=()=>{const x=G[L[k++%L.length]](),d=dit(),i=h('input',{type:'text',inputmode:'text',autocomplete:'off','aria-label':'Ta réponse'});let essais=0,fini=false;
+ const L=types.split(',');let k=0,serie=0;const pose=()=>{const ty=L[k++%L.length],x=G[ty](),d=dit(),i=h('input',{type:'text',inputmode:'text',autocomplete:'off','aria-label':'Ta réponse'});let essais=0,fini=false;
   const suite=()=>{fini=true;i.disabled=true;w.append(h('button',{type:'button',class:'fort',onclick:pose},'Un autre exercice'))};
   const f=h('form',{class:'rang',onsubmit:e=>{e.preventDefault();if(fini)return;const n=parseFloat(i.value.replace(/[\s\u00a0\u202f]/g,'').replace(',','.').replace('−','-'));if(isNaN(n)){dire(d,'Écris un nombre, sans l’unité.');return}
-   if(Math.abs(n-x.r)<1e-6){serie++;direH(d,'Exact ! '+x.e,'ok');suite();return}serie=0;const p=x.p.find(([b])=>Math.abs(b-n)<1e-6);if(essais++<1)direH(d,(p?p[1]:'Pas encore. Pose le calcul sur une feuille.')+' Essaie encore une fois.','ko');else{direH(d,'La solution : '+x.e,'ko');suite()}}},i,h('button',{class:'fort'},'Vérifier'));
+   if(Math.abs(n-x.r)<1e-6){serie++;noterCalcul(ty);direH(d,'Exact ! '+x.e,'ok');suite();return}serie=0;const p=x.p.find(([b])=>Math.abs(b-n)<1e-6);if(essais++<1)direH(d,(p?p[1]:'Pas encore. Pose le calcul sur une feuille.')+' Essaie encore une fois.','ko');else{direH(d,'La solution : '+x.e,'ko');suite()}}},i,h('button',{class:'fort'},'Vérifier'));
   w.replaceChildren(titre(serie>1?`À toi de calculer (${serie} de suite !)`:'À toi de calculer'),h('p',{},h('strong',{html:x.q})),f,d)};pose()},
 terminal(w){let m='Cisco',i=0;const T_=h('div',{class:'term',tabindex:0,'aria-live':'polite'}),but=h('p',{}),d=dit(),I=h('input',{type:'text',autocomplete:'off',autocapitalize:'none',spellcheck:'false','aria-label':'Commande'}),net=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
  const f=h('form',{class:'rang',onsubmit:e=>{e.preventDefault();const L=D.terminal[m];if(i>=L.length||!I.value.trim())return;const[,pr,cmd,out]=L[i],s=net(I.value);T_.append(h('div',{},h('b',{},pr+' '),I.value));if(s===net(cmd)){if(out)T_.append(h('div',{},out));i++;I.value='';dire(d,i<L.length?'Bien !':'','ok');maj()}else{const a=m==='Cisco'?'Huawei':'Cisco',x=D.terminal[a].some(c=>net(c[2])===s)&&!L.some(c=>net(c[2])===s);T_.append(h('div',{},'Commande refusée'));dire(d,x?`Ça, c’est la langue de ${a} !`:'Ce n’est pas la bonne commande ici. Vérifie l’orthographe ou demande un indice.','ko')}T_.scrollTop=T_.scrollHeight}},I,h('button',{class:'fort'},'Envoyer'));
