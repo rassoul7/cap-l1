@@ -76,7 +76,7 @@ svg [role=button]{cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.barre,.w,.cote,.pied{display:none!important}.js body{padding:0}.js section.etape{display:block!important}}
 /* ---------- site : en-tête, plan de métro, pages, activités de code et de maths */
-.m-algo{--l:#4C5FD5}.m-maths{--l:#15666B}.m-se{--l:#7A3F6B}.m-reseaux{--l:#8A5200}.m-tr-algo{--l:#4C5FD5}.m-tr-analyse{--l:#15666B}.m-tr-signal{--l:#A8324A}.m-tr-physique{--l:#7A3F6B}.m-tr-elec{--l:#2F6B3A}.m-tr-bd{--l:#1F5F99}
+.m-algo{--l:#4C5FD5}.m-maths{--l:#15666B}.m-se{--l:#7A3F6B}.m-reseaux{--l:#8A5200}.m-tr-algo{--l:#6B4FB3}.m-tr-analyse{--l:#15666B}.m-tr-signal{--l:#A8324A}.m-tr-physique{--l:#7A3F6B}.m-tr-elec{--l:#2F6B3A}.m-tr-bd{--l:#1F5F99}.m-inf-elec{--l:#A8324A}.m-inf-droit{--l:#1F5F99}.m-inf-eco{--l:#5C6414}
 [hidden]{display:none!important}a{color:var(--a700);text-underline-offset:3px}.bar{text-decoration:overline;text-decoration-thickness:1px}sup,sub{line-height:0}
 .saut{position:absolute;left:-999px;top:0;z-index:20;background:var(--n0);padding:10px 16px}.saut:focus{left:8px;top:8px}
 .haut{background:var(--n0);border-bottom:1px solid var(--n200);height:57px;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
@@ -93,7 +93,7 @@ svg [role=button]{cursor:pointer}
 .accueil main{max-width:1080px}.une{display:grid;gap:28px;padding:36px 0 20px}.une>*{min-width:0}.une h1{letter-spacing:-.03em}.chapo{font-size:1.12rem;color:var(--n600);max-width:46ch}
 .une .w{margin:0;background:var(--n0)}
 .plan{margin:36px 0 0}.sousplan{color:var(--n600);margin:.4rem 0 8px}
-.metro{padding:24px 0;border-top:1px solid var(--n200)}.quai h3{margin:0;font-size:1.2rem}.quai h3 a{color:var(--l);text-decoration:none}.quai h3 a:hover{text-decoration:underline}.quai p{margin:.2rem 0 12px;color:var(--n600);font-size:.92rem}
+.bloc{margin:26px 0 14px;font-size:1.02rem;font-weight:600;color:var(--n600)}.metro{padding:24px 0;border-top:1px solid var(--n200)}.quai h4{margin:0;font-size:1.2rem}.quai h4 a{color:var(--l);text-decoration:none}.quai h4 a:hover{text-decoration:underline}.quai p{margin:.2rem 0 12px;color:var(--n600);font-size:.92rem}
 .voie,.ligne{list-style:none;margin:0;padding:0}
 .voie li,.ligne li{position:relative;margin:0}.voie a,.ligne a{display:flex;gap:14px;align-items:flex-start;color:var(--n800);text-decoration:none;padding:10px 0;min-height:44px;line-height:1.4}
 .voie i,.ligne i{flex:none;position:relative;z-index:1;width:20px;height:20px;border-radius:50%;background:var(--n50);border:3px solid var(--l)}
@@ -139,3 +139,4 @@ textarea.code,.src{display:block;width:100%;margin:12px 0 0;border:1px solid var
 @media print{.haut,.bas{display:none}}
 .touches{font-feature-settings:'calt' 0}@media(max-width:480px){.touches{gap:5px}.touches button{padding:8px;min-width:38px;font-size:.84rem}}
 figure.morceaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:12px;overflow:visible}figure.morceaux svg,figure.entier svg{min-width:0}figure.entier svg{max-width:460px;margin:auto}
+.phase{border:1px solid var(--n200);border-radius:6px;padding:8px 14px;color:var(--n600);background:#fff}.phase.la{border-color:var(--l,#4C5FD5);color:var(--l,#4C5FD5);font-weight:600;box-shadow:inset 0 0 0 1px currentColor}
