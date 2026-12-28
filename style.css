@@ -76,7 +76,7 @@ svg [role=button]{cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.barre,.w,.cote,.pied{display:none!important}.js body{padding:0}.js section.etape{display:block!important}}
 /* ---------- site : en-tête, plan de métro, pages, activités de code et de maths */
-.m-algo{--l:#4C5FD5}.m-maths{--l:#15666B}.m-se{--l:#7A3F6B}.m-reseaux{--l:#8A5200}
+.m-algo{--l:#4C5FD5}.m-maths{--l:#15666B}.m-se{--l:#7A3F6B}.m-reseaux{--l:#8A5200}.m-tr-algo{--l:#4C5FD5}.m-tr-analyse{--l:#15666B}.m-tr-signal{--l:#A8324A}.m-tr-physique{--l:#7A3F6B}.m-tr-elec{--l:#2F6B3A}.m-tr-bd{--l:#1F5F99}
 [hidden]{display:none!important}a{color:var(--a700);text-underline-offset:3px}.bar{text-decoration:overline;text-decoration-thickness:1px}sup,sub{line-height:0}
 .saut{position:absolute;left:-999px;top:0;z-index:20;background:var(--n0);padding:10px 16px}.saut:focus{left:8px;top:8px}
 .haut{background:var(--n0);border-bottom:1px solid var(--n200);height:57px;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
@@ -103,6 +103,8 @@ svg [role=button]{cursor:pointer}
 .etat{margin-left:auto;color:var(--n500);font-size:.8rem;white-space:nowrap}
 .ligne{margin:24px 0}.ligne small:not(.etat){display:block;color:var(--n600);font-size:.9rem;margin-top:2px}.ligne a{padding:12px 0 16px}
 .envoi{border-top:1px solid var(--n200);padding:32px 0 8px}
+.sections{display:inline-flex;border:1px solid var(--n500);border-radius:6px;overflow:hidden;margin:16px 0 20px}.sections:empty{display:none}.sections button{border:0;border-radius:0;font-weight:600;padding:10px 18px;min-height:44px}.sections button+button{border-left:1px solid var(--n500)}.sections [aria-pressed=true]{background:var(--a500);color:#fff}.sections button:focus-visible{outline-offset:-4px}
+.js .nomfil{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* pages */
 .defs{margin:1.2rem 0;border-left:3px solid var(--l,var(--a500));padding-left:16px}.defs div+div{margin-top:.7rem}.defs dt{font-weight:600;color:var(--n900)}.defs dd{margin:0}
 pre{overflow-x:auto;background:var(--n0);border:1px solid var(--n200);border-radius:6px;padding:14px;font:400 .86rem/1.65 "Noto Sans Mono",ui-monospace,Consolas,monospace;tab-size:2}.etape>pre{background:var(--n50)}
