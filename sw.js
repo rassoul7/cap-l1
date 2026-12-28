@@ -1,0 +1,8 @@
+// Garde le site dans le téléphone pour qu'il marche sans connexion.
+const C='capl1-9072d6b6e8',L=["./", "algo/algorithmes/", "algo/boucles/", "algo/fonctions/", "algo/", "algo/langage-c/", "algo/ordinateur/", "algo/tableaux/", "algo/variables/", "atelier/", "entrainement/", "lexique/", "maths/applications/", "maths/arithmetique/", "maths/demontrer/", "maths/ensembles/", "maths/", "maths/logique/", "maths/relations/", "progression/", "reseaux/cables/", "reseaux/communiquer/", "reseaux/", "se/", "se/systeme/", "se/unix/", "style.css?2e4c2117", "outils.js?2e4c2117", "pseudo.js?2e4c2117", "activites.js?2e4c2117", "lecon.js?2e4c2117", "commun.js?2e4c2117", "index.js?2e4c2117", "donnees.js?2e4c2117", "inter.woff2", "icone.svg", "icone-192.png", "manifest.webmanifest"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(L)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('capl1-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin||r.url.includes('/pdf/'))return;
+ // pages : la version en ligne d'abord, la copie si le réseau ne répond pas en 3 secondes ; le reste : la copie d'abord
+ if(r.mode==='navigate')e.respondWith((async()=>{const c=await caches.open(C),k=await c.match(r,{ignoreSearch:true});try{return await(k?Promise.race([fetch(r),new Promise((_,n)=>setTimeout(n,3000))]):fetch(r))}catch(x){return k||c.match('./')}})());
+ else e.respondWith(caches.match(r).then(k=>k||fetch(r)))});
