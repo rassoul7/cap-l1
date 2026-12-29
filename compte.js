@@ -12,7 +12,7 @@ async function deriver(pseudo,mdp){const u=new TextEncoder(),k=await crypto.subt
 const pts=n=>`${nb(n)} point${n>1?'s':''}`,mesPoints=()=>somme(gains(recolte(),CATA));
 let vus=mesPoints(),minut=0,enCours=null;
 // ---------- pastille en haut et message « + 15 points »
-const pastille=h('a',{class:'moi',href:RAC+'classement/'}),bulle=h('p',{class:'bulle',role:'status'});$('.haut').append(pastille);document.body.append(bulle);
+const pastille=h('a',{class:'moi',href:RAC+'classement/'}),bulle=h('p',{class:'bulle',role:'status'});{const a=document.body.classList.contains('admin');$('.haut').append(a?h('a',{class:'moi',href:RAC},'Voir le site'):localStorage.capl1admin?h('span',{class:'coin'},h('a',{class:'moi suivi',href:RAC+'admin/'},'Suivi'),pastille):pastille)}document.body.append(bulle);
 function pastiller(){const c=compte(),n=c?c.total:mesPoints();pastille.replaceChildren(...(c?[h('b',{},c.pseudo),' ']:[]),n?pts(n):API?'Classement':'Mes points')}
 function feter(n){bulle.textContent=`+ ${pts(n)}`;bulle.classList.add('on');clearTimeout(feter.t);feter.t=setTimeout(()=>bulle.classList.remove('on'),2600)}
 // ---------- envoi des progrès au compte
