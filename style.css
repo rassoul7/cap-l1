@@ -214,3 +214,5 @@ figure.morceaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,
 .sombre svg [stroke="#1A1E22" i]{stroke:#C9D0D7}.sombre svg [stroke="#565E66" i]{stroke:#8A939D}.sombre svg :is([stroke="#DDE0E4" i],[stroke="#D5D9DE" i]){stroke:#414A54}.sombre svg [stroke="#4C5FD5" i]{stroke:#8795F3}.sombre svg [stroke="#2E3C99" i]{stroke:#5262D6}.sombre svg [stroke="#B3261E" i]{stroke:#F2766D}.sombre svg [stroke="#8A5200" i]{stroke:#E2A54E}.sombre svg [stroke="#15666B" i]{stroke:#5FC0C6}.sombre svg [stroke="#7A3F6B" i]{stroke:#D795C6}.sombre svg [stroke="#fff" i]{stroke:#1B2026}
 }
 @media print{.theme{display:none}}
+/* atelier SQL */
+textarea.code.court{white-space:pre-wrap}.tab.sql table{font-variant-numeric:tabular-nums}.tab.sql caption{text-align:left;font-weight:600;padding:6px 0;caption-side:top}.tab.sql td,.tab.sql th{padding:6px 10px;white-space:nowrap}.tab.sql .nul{color:var(--n600);font-style:italic}

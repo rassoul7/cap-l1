@@ -83,8 +83,11 @@ function lire(src){const J=jetons(src),tr=estTR(J);let p=0;const alertes=[];
   else if(o===prog.vars&&(est('fonction')||est('procedure')))sub();
   else if(o!==prog.vars&&k().t==='id')o.push(...vars());
   else break}};
- const sub=()=>{const f=est('fonction');p++;const n=id(),P=[];if(si('(')){if(!est(')'))do{const ref=si('var'),m=[];do m.push(id());while(si(','));veut(':','les deux-points :');const t=type();m.forEach(x=>P.push({n:x.v,nom:x.txt,type:t,ref}))}while(si(';')||si(','));veut(')','la parenthèse )')}
+ // statut d'un paramètre dans le cours TR : donnée, résultat, donnée-résultat
+ const statut=()=>{const j=k();if(j.t!=='id')return'';const s=J[p+1];if(j.v==='donnee'&&s.v==='-'&&J[p+2]&&/^resultats?$/.test(J[p+2].v)){p+=3;return'dr'}if(s.t!=='id')return'';if(/^donnees?$/.test(j.v)){p++;return'd'}if(/^resultats?$/.test(j.v)){p++;return'r'}return''};
+ const sub=()=>{const f=est('fonction');p++;const n=id(),P=[];if(si('(')){if(!est(')'))do{const st=statut(),ref=st?st!=='d':si('var'),m=[];if(f&&ref&&st)err('Les paramètres d’une fonction sont toujours des données. Pour plusieurs résultats, écris une procédure.');do{const x=id();m.push([x,si('(')?bornes():null])}while(si(','));veut(':','les deux-points :');const t=type();m.forEach(([x,d])=>{if(d&&t.t!=='TABLEAU')err('Après les deux-points, écris « tableau de » puis le type.',x);P.push({n:x.v,nom:x.txt,type:d?{...t,d}:t,ref,st})})}while(si(';')||si(',')||k().t==='id'&&/^(donnees?|resultats?)$/.test(k().v));veut(')','la parenthèse )')}
   let r=null;if(f){veut(':','les deux-points : et le type rendu');r=type()}const loc=[];decl(loc);const lb=k().ligne;veut('debut');const c=bloc();pv();prog.subs[n.v]={n:n.v,nom:n.txt,P,r,loc,c,ligne:lb}};
+ if(!prog.nom&&(est('fonction')||est('procedure'))){while(est('fonction')||est('procedure')){sub();pv()}if(si('algorithme')||si('programme')){prog.nom=id().txt;pv()}}
  decl(prog.vars);const d=k();if(!si('debut'))err(d.t==='id'?`« ${d.txt} » arrive avant DEBUT. Déclare tes variables sous VARIABLES, puis écris DEBUT.`:'Il manque DEBUT.');
  prog.debut=d.ligne;prog.corps=bloc();si('.');pv();while(est('fonction')||est('procedure')){sub()}if(k().t!=='fin')err(`Le programme est déjà terminé par FIN : « ${k().txt} » est en trop.`);return prog}
 
@@ -110,8 +113,10 @@ function*jouer(P,max=20000){let pas=0,prof=0;const glob=new Map();
    const B={racine:x=>{if(x<0)err('Pas de racine carrée pour un nombre négatif.',l);return Math.sqrt(x)},abs:Math.abs,ent:Math.floor,sqr:x=>x*x,longueur:s=>String(s).length}[e.n];if(!B||e.a.length!==1)err(`Je ne trouve pas de sous-programme « ${e.nom} ».`,l);const x=yield*ev(e.a[0],env);if(e.n!=='longueur')num(x,e.nom,l);return B(x)}
   if(veutVal&&!f.r)err(`« ${f.nom} » est une PROCEDURE : elle ne rend pas de valeur.`,l);if(e.a.length!==f.P.length)err(`« ${f.nom} » attend ${f.P.length} paramètre${f.P.length>1?'s':''}, tu en donnes ${e.a.length}.`,l);
   if(++prof>200)err(`« ${f.nom} » s’appelle sans jamais s’arrêter.`,l);const loc=new Map();loc.nom=f.nom;
-  for(let i=0;i<f.P.length;i++){const q=f.P[i],a=e.a[i];if(q.ref){if(a.k!=='var'&&a.k!=='ind')err(`Le paramètre VAR « ${q.nom} » attend une variable, pas une valeur.`,l);const r=yield*ref(a,env);loc.set(q.n,{nom:q.nom,type:q.type,get v(){return r.v},set v(z){r.v=z}})}
-   else{let v=yield*ev(a,env);if(v&&v.tab)v={...v,data:[...v.data]};else verifie(q.type,v,q.nom,l);loc.set(q.n,{nom:q.nom,type:q.type,v})}}
+  const vides=[],tableau=(q,v,n)=>{if((q.type.t==='TABLEAU')!==!!(v&&v.tab))err(q.type.t==='TABLEAU'?`« ${q.nom} » attend un tableau.`:`« ${q.nom} » attend une seule valeur, pas le tableau « ${n} ».`,l)};
+  for(let i=0;i<f.P.length;i++){const q=f.P[i],a=e.a[i];if(q.ref){if(a.k!=='var'&&a.k!=='ind')err(`Le paramètre ${q.st==='r'?'résultat':q.st==='dr'?'donnée-résultat':'VAR'} « ${q.nom} » attend une variable, pas une valeur.`,l);const r=yield*ref(a,env);if(r.const)err(`« ${r.nom} » est une constante : la procédure ne peut pas la modifier.`,l);tableau(q,r.v,r.nom);if(q.st==='r'&&q.type.t!=='TABLEAU')vides.push(r);loc.set(q.n,{nom:q.nom,type:q.type,get v(){return r.v},set v(z){r.v=z}})}
+   else{let v=yield*ev(a,env);tableau(q,v,a.nom||'cette valeur');if(v&&v.tab)v={...v,data:[...v.data]};else verifie(q.type,v,q.nom,l);loc.set(q.n,{nom:q.nom,type:q.type,v})}}
+  vides.forEach(r=>{r.v=undefined}); // un résultat n'a pas de valeur utile à l'appel
   for(const x of f.loc)loc.set(x.n,{nom:x.nom,type:x.type,v:yield*creer(x.type,loc,x.ligne)});
   if(f.r)loc.set(f.n,{nom:f.nom,type:f.r,v:undefined,cache:true});const r=yield*ex(f.c,loc);prof--;if(!f.r)return;const v=r?r.v:loc.get(f.n).v;if(v===undefined)err(`« ${f.nom} » se termine sans rendre de valeur : ajoute Retourner.`,f.ligne);return verifie(f.r,v,f.nom,f.ligne)}
  function*ev(e,env){const l=e.ligne;switch(e.k){case'val':return e.v;case'appel':return yield*appel(e,env,true);
