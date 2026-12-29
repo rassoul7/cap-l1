@@ -4,7 +4,7 @@ const F='capl1mes',lire=()=>range(F,{}),noter=(t,n)=>{const f=lire();(f[t]??={})
 const nom=e=>{const t=e.textContent.trim().replace(/’/g,"'"),d=s=>e.closest(s);
  if(d('.nav'))return'Menu : '+t;if(d('.marque'))return'Logo Cap L1';if(d('.theme'))return'Mode clair ou sombre';if(d('.moi'))return'Mes points (en haut)';
  if(d('.secret'))return'Voir le mot de passe';if(e.matches('.carte'))return'Retourner une carte';if(d('.touches'))return'Clavier de l\'atelier';if(e.id==='suite')return'Commencer ou reprendre ma leçon';
- if(d('.sections'))return'Section '+(/TR/.test(t)?'TR':'INF');if(d('.filtre'))return'Choix de matière';if(d('.choix'))return'Réponse à une question';
+ if(d('.sections'))return'Section '+(/TR$/.test(t)?'TR':'INF');if(d('.filtre'))return'Choix de matière';if(d('.choix'))return'Réponse à une question';
  if(connus.has(t))return t;
  if(e.tagName==='A')return d('[data-id]')?'Leçon choisie dans le plan':d('.lex')?'Leçon ouverte depuis le lexique':/\.pdf/.test(e.href)?'Version PDF':'Autre lien';
  return d('.w')?'Manipulation dans un exercice':D.cle&&!d('.etape')?'Partie choisie au sommaire':'Autre bouton'};

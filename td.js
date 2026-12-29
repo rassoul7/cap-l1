@@ -1,5 +1,5 @@
 // Séries de TD : une liste par niveau, puis un exercice à la fois (#ex-3). Attend la fin du chargement : le barème est dans points.js.
-addEventListener('DOMContentLoaded',()=>{const NIV=['Facile','Moyen','Type devoir'],SE=$$('section.etape'),Z=$('#liste-td'),N=D.ex.length,id=i=>`${D.td}/${i}`,X=[];
+addEventListener('DOMContentLoaded',()=>{const NIV=['Facile','Moyen','Type Hint'],SE=$$('section.etape'),Z=$('#liste-td'),N=D.ex.length,id=i=>`${D.td}/${i}`,X=[];
 const faits=()=>range('capl1:td',{}),aides=()=>range('capl1:tda',{}),vaut=(n,a)=>BAREME.td[n-1][a],pt=n=>`${n} point${n>1?'s':''}`;
 const aide=(i,a)=>{if(id(i)in faits())return;const m=aides();if((m[id(i)]||0)<a){m[id(i)]=a;garde('capl1:tda',m)}};
 const btn_=(t,f,c)=>h('button',{type:'button',class:c||null,onclick:f},t);

@@ -76,7 +76,7 @@ svg [role=button]{cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.barre,.w,.cote,.pied{display:none!important}.js body{padding:0}.js section.etape{display:block!important}}
 /* ---------- site : en-tête, plan de métro, pages, activités de code et de maths */
-.m-algo{--l:#4C5FD5}.m-maths{--l:#15666B}.m-se{--l:#7A3F6B}.m-reseaux{--l:#8A5200}.m-tr-algo{--l:#6B4FB3}.m-tr-analyse{--l:#15666B}.m-tr-signal{--l:#A8324A}.m-tr-physique{--l:#7A3F6B}.m-tr-elec{--l:#2F6B3A}.m-tr-bd{--l:#1F5F99}.m-inf-elec{--l:#A8324A}.m-inf-droit{--l:#1F5F99}.m-inf-eco{--l:#5C6414}
+.m-algo{--l:#4C5FD5}.m-maths{--l:#15666B}.m-se{--l:#7A3F6B}.m-reseaux{--l:#8A5200}.m-tr-algo{--l:#6B4FB3}.m-tr-analyse{--l:#15666B}.m-tr-signal{--l:#A8324A}.m-tr-physique{--l:#7A3F6B}.m-tr-elec{--l:#2F6B3A}.m-tr-bd{--l:#1F5F99}.m-inf-elec{--l:#A8324A}.m-inf-shell{--l:#2F6B3A}.m-inf-c{--l:#6B4FB3}.m-com{--l:#A03A6E}.m-inf-droit{--l:#1F5F99}.m-inf-eco{--l:#5C6414}
 [hidden]{display:none!important}a{color:var(--a700);text-underline-offset:3px}.bar{text-decoration:overline;text-decoration-thickness:1px}sup,sub{line-height:0}
 .saut{position:absolute;left:-999px;top:0;z-index:20;background:var(--n0);padding:10px 16px}.saut:focus{left:8px;top:8px}
 .haut{background:var(--n0);border-bottom:1px solid var(--n200);height:57px;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
@@ -103,7 +103,7 @@ svg [role=button]{cursor:pointer}
 .etat{margin-left:auto;color:var(--n500);font-size:.8rem;white-space:nowrap}
 .ligne{margin:24px 0}.ligne small:not(.etat){display:block;color:var(--n600);font-size:.9rem;margin-top:2px}.ligne a{padding:12px 0 16px}
 .envoi{border-top:1px solid var(--n200);padding:32px 0 8px}
-.sections{display:inline-flex;border:1px solid var(--n500);border-radius:6px;overflow:hidden;margin:16px 0 20px}.sections:empty{display:none}.sections button{border:0;border-radius:0;font-weight:600;padding:10px 18px;min-height:44px}.sections button+button{border-left:1px solid var(--n500)}.sections [aria-pressed=true]{background:var(--a500);color:#fff}.sections button:focus-visible{outline-offset:-4px}
+.sections{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 6px}.sections:empty{display:none}.sections p{margin:0;flex-basis:100%;font-weight:600}.sections .actions{margin:0}.sections.choisir{margin:16px 0 24px}.sections .actions button{min-width:96px}.choisir+.sousplan{display:none}.bloque{margin-left:6px;padding:2px 8px;border:1px solid var(--n500);border-radius:6px;font-size:.8rem;font-weight:600;color:var(--n600)}.ferme{list-style:none;padding:0;margin:12px 0 30px;display:grid;gap:0;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));column-gap:28px}.ferme li{margin:0;padding:11px 0;border-top:1px solid var(--n200);color:var(--n600)}
 .js .nomfil{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* pages */
 .defs{margin:1.2rem 0;border-left:3px solid var(--l,var(--a500));padding-left:16px}.defs div+div{margin-top:.7rem}.defs dt{font-weight:600;color:var(--n900)}.defs dd{margin:0}
@@ -122,6 +122,7 @@ textarea.code,.src{display:block;width:100%;margin:12px 0 0;border:1px solid var
 .tape{color:#B4BCF3}.indices{padding-left:1.2rem}.indices:empty{display:none}.indices .sol{list-style:none;margin-left:-1.2rem}
 .essais{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--n600);font-size:.9rem}.essais button{padding:6px 12px;font-size:.9rem}
 /* activités de maths et de systèmes */
+.droits>div{display:grid;grid-template-columns:minmax(88px,1.4fr) repeat(3,1fr);gap:6px;align-items:center;margin:6px 0}.droits button{padding:8px 0;min-width:0;text-align:center}.droits small{margin-left:6px;color:var(--n500);font-size:.78rem}.droits [aria-pressed=true]{background:var(--a500);border-color:var(--a500)}.droits [aria-pressed=true] *{color:#fff}
 .bits{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:12px 0}.bits button{padding:8px 0;text-align:center;min-width:0}.bits small{display:block;color:var(--n500);font-size:.72rem}.bits b{font-size:1.2rem}.bits [aria-pressed=true]{background:var(--a500);border-color:var(--a500)}.bits [aria-pressed=true] *{color:#fff}
 .v{color:var(--ok)}.f{color:var(--ko)}.verite{width:auto}.verite th,.verite td{padding:6px 14px;text-align:center;white-space:nowrap}.verite .fin{font-weight:600;background:var(--n0)}
 .grille{display:grid;grid-template-columns:repeat(5,minmax(44px,52px));gap:4px;margin:12px 0}.grille span{display:grid;place-items:center;font-weight:500;color:var(--n600)}.grille button{min-height:44px;padding:0}.grille [aria-pressed=true]{background:var(--a500);border-color:var(--a500)}
@@ -194,9 +195,9 @@ figure.morceaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,
 .sombre{color-scheme:dark;--n0:#1B2026;--n50:#13171B;--n100:#262C33;--n200:#343C45;--n500:#929BA5;--n600:#AEB6BF;--n800:#D9DEE3;--n900:#F3F5F7;
  --a50:#232A4A;--a100:#2F3866;--a500:#6474E5;--a600:#5464D8;--a700:#B0BAFA;
  --ok:#6CCBA2;--ok0:#152E25;--ok1:#1F4A3A;--ko:#FF9A92;--ko0:#3A1E1E;--ko1:#5A2A27;--av:#F0B866;--av0:#33270F;--av1:#5A451C}
-.sombre :is(.m-algo){--l:#95A3F7}.sombre :is(.m-maths,.m-tr-analyse){--l:#5FC0C6}.sombre :is(.m-se,.m-tr-physique){--l:#D795C6}.sombre .m-reseaux{--l:#E2A54E}.sombre .m-tr-algo{--l:#B3A0F0}.sombre :is(.m-tr-signal,.m-inf-elec){--l:#F08DA0}.sombre .m-tr-elec{--l:#7CC48A}.sombre :is(.m-tr-bd,.m-inf-droit){--l:#7FB6EC}.sombre .m-inf-eco{--l:#BAC462}
+.sombre :is(.m-algo){--l:#95A3F7}.sombre :is(.m-maths,.m-tr-analyse){--l:#5FC0C6}.sombre :is(.m-se,.m-tr-physique){--l:#D795C6}.sombre .m-reseaux{--l:#E2A54E}.sombre .m-tr-algo{--l:#B3A0F0}.sombre :is(.m-tr-signal,.m-inf-elec){--l:#F08DA0}.sombre :is(.m-tr-elec,.m-inf-shell){--l:#7CC48A}.sombre .m-inf-c{--l:#B3A0F0}.sombre .m-com{--l:#EE93BC}.sombre :is(.m-tr-bd,.m-inf-droit){--l:#7FB6EC}.sombre .m-inf-eco{--l:#BAC462}
 .sombre .fort,.sombre .bouton.fort,.sombre .sections [aria-pressed=true],.sombre .bulle{background:#5262D6;border-color:#5262D6}.sombre .fort:hover:enabled,.sombre .bouton.fort:hover{background:#4555C8}
-.sombre .bits [aria-pressed=true],.sombre .grille [aria-pressed=true]{background:#5262D6}
+.sombre .bits [aria-pressed=true],.sombre .droits [aria-pressed=true],.sombre .grille [aria-pressed=true]{background:#5262D6}
 .sombre .arrets button::before,.sombre .liste-td a::before{color:#13171B}
 .sombre .term{background:#0C0F12;color:#DDE2E7;border:1px solid var(--n200)}
 .sombre .phase{background:var(--n0)}
