@@ -28,7 +28,7 @@ function compter(){$('.ou').textContent=`${nbRep()} sur ${total}`;if(sur){sur=fa
 function tic(){const r=C.fin-Date.now();if(r<=0){corriger(true);return}const m=Math.ceil(r/6e4),t=$('.temps');t.textContent=r<6e4?`${Math.ceil(r/1000)} s`:`${m} min`;t.classList.toggle('presse',m<=5);$('.route i').style.width=Math.min(100,(1-r/RUN)*100)+'%';$('.ou').textContent=`${nbRep()} sur ${total}`}
 function rendreOuPrevenir(){const m=total-nbRep();if(m>0&&!sur){dire($('#dv-dit'),`Il te reste ${m} réponse${m>1?'s':''} vide${m>1?'s':''}. Touche encore une fois pour rendre quand même.`,'ko');sur=true;return}corriger(false)}
 // ---------- après
-const seul=x=>x.code.sql||x.code.linux||x.code.web,juge=(x,src)=>x.code.web?C.web?.[D.ex.indexOf(x)]||{ok:false,n:0,m:''}:x.code.linux?Linux.corriger(D.linux[x.code.linux],src,x.code.sol.tr):Sql.corriger(D.bases[x.code.sql],src,x.code.sol.tr);
+const seul=x=>x.code.sql||x.code.linux||x.code.web,juge=(x,src)=>x.code.web?C.web?.[D.ex.indexOf(x)]||{ok:false,n:0,m:''}:x.code.linux?moteur(D.linux[x.code.linux]).corriger(D.linux[x.code.linux],src,x.code.sol.tr):Sql.corriger(D.bases[x.code.sql],src,x.code.sol.tr);
 const nbEssais=x=>x.code.web?x.code.v.length:seul(x)?1:x.code.tests.length;
 function essais(x,src){let n=0;if(src===x.code.src[C.e])return 0;if(x.code.web)return juge(x,src).n;if(seul(x)){try{return juge(x,src).ok?1:0}catch(e){if(x.code.linux||!(e instanceof Sql.Erreur))console.error(e);return 0}}for(const[i,a]of x.code.tests){try{if(Pseudo.attendu(Pseudo.tester(src,i).sortie,a))n++}catch(e){if(!(e instanceof Pseudo.Erreur))console.error(e)}}return n}
 const bonne=(q,r)=>q.c?r===0:q.t?memeMot(r,q.t):juste(nombre(r),q.r);
