@@ -1,18 +1,21 @@
 // Pages hors leçon : plan, entraînement, atelier, lexique, progrès. Ne fait rien sur ce qui n'est pas présent dans la page.
 const RAC=document.documentElement.dataset.racine;
 const fiche=id=>range('capl1:'+id,{faits:[]}),avance_=l=>{const f=(fiche(l.id).faits||[]).filter(i=>i<=l.n).length;return f/l.n};
-// profil INF ou TR : celui du compte, sinon le dernier choisi. Il ne change que si on le demande.
-const lireSec=()=>range('capl1:section',null)||(range('capl1compte',null)||{}).filiere||null;
+// profil INF ou TR. Avec un compte, c'est celui du compte : pour voir l'autre, il faut se reconnecter. Sans compte, le dernier choisi.
+const duCompte=()=>(range('capl1compte',null)||{}).filiere||null,lireSec=()=>duCompte()||range('capl1:section',null);
 if(D.cle&&!lireSec()&&/^capl1:(tr-(?!elec)|inf-|maths|se-|algo)/.test(D.cle))garde('capl1:section',D.cle.startsWith('capl1:tr-')?'tr':'inf');
 let choisi=lireSec(),SEC=choisi||'inf';const suivre=[],dansSec=m=>SECS[SEC].m.includes(m),LS=()=>SECS[SEC].m.flatMap(k=>LECONS.filter(l=>l.m===k)),matsSec=()=>SECS[SEC].m.map(k=>[k,MATS[k]]);
-if(typeof SECS!=='undefined'){const v=new URLSearchParams(location.search),q=v.get('s'),m=v.get('m');if(SECS[q])choisi=SEC=q;if(!SECS[SEC])SEC='inf';if(m&&!dansSec(m)){const k=Object.keys(SECS).find(k=>SECS[k].m.includes(m));if(k)SEC=k}
+const demander=(z,o,annuler)=>{const N=o.toUpperCase(),d=h('p',{class:'dit',role:'status'});z.replaceChildren(h('p',{},`Pour passer en ${N}, reconnecte-toi avec un compte ${N}.`),h('div',{class:'actions'},h('button',{type:'button',class:'fort',onclick:e=>{const b=e.currentTarget;b.disabled=true;changerProfil(o,d).finally(()=>b.disabled=false)}},'Me connecter en '+N),h('button',{type:'button',onclick:annuler},'Annuler')),d)};
+if(typeof SECS!=='undefined'){const v=new URLSearchParams(location.search),q=v.get('s'),m=v.get('m');const fixe=duCompte();if(SECS[q]&&!fixe)choisi=SEC=q;if(!SECS[SEC])SEC='inf';if(m&&!fixe&&!dansSec(m)){const k=Object.keys(SECS).find(k=>SECS[k].m.includes(m));if(k)SEC=k}
  const f=()=>$$('[data-fil]').forEach(e=>e.hidden=!e.dataset.fil.split(' ').includes(SEC)||!choisi&&e.classList.contains('filiere')),
  prendre=k=>{choisi=SEC=k;garde('capl1:section',k);zones();suivre.forEach(f=>f())},
  zones=()=>$$('.sections').forEach(z=>{const o=SEC==='inf'?'tr':'inf',N=k=>k.toUpperCase();z.classList.toggle('choisir',!choisi);
   if(!choisi)z.replaceChildren(h('p',{},'Tu es en quelle filière ?'),h('div',{class:'actions'},Object.keys(SECS).map(k=>h('button',{type:'button',class:'fort',onclick:()=>prendre(k)},N(k)))));
-  else if($('#demo'))z.replaceChildren(h('b',{},'Profil '+N(SEC)),h('button',{type:'button',onclick:()=>prendre(o)},'Passer au profil '+N(o)));
+  else if($('#demo'))z.replaceChildren(h('b',{},'Profil '+N(SEC)),h('button',{type:'button',onclick:()=>duCompte()?demander(z,o,zones):prendre(o)},'Passer au profil '+N(o)));
   else z.replaceChildren()});
- suivre.push(f);zones();f()}
+ suivre.push(f);zones();f();}
+// une page réservée à l'autre filière, ouverte par un lien direct (data-profil est écrit par build.py)
+{const m=$('#contenu'),l=((m&&m.dataset.profil)||'').split(' ').filter(Boolean),k=duCompte();if(k&&l.length&&!l.includes(k)){const z=h('div',{class:'sections choisir'}),o=l[0];demander(z,o,()=>location.assign(RAC));const c=h('div',{hidden:true});c.append(...m.childNodes);m.append(h('header',{class:'tete'},h('h1',{},'Page du profil '+o.toUpperCase())),z,c)}}
 if(typeof LECONS!=='undefined'){
  const faitsTD=id=>Object.keys(range('capl1:td',{})).filter(k=>k.startsWith(id+'/')).length;
  $$('[data-dv]').forEach(li=>{const n=range('capl1:devoirs',{})[li.dataset.dv];li.classList.add(n!=null?'fini':'afaire');$('a',li).append(h('small',{class:'etat'},n!=null?nb(n/4)+' sur 20':'À faire'))});
@@ -28,7 +31,7 @@ if($('#partager')){const u=location.href.split(/[?#]/)[0],d=$('#partage-dit'),ms
 // ---------- entraînement
 if($('.modes')){const z=$('#zone'),P=new URLSearchParams(location.search);let m=MATS[P.get('m')]?P.get('m'):'tout',mode=0;
  const ids=()=>LS().filter(l=>m==='tout'||l.m===m).map(l=>l.id);
- const EX={algo:'priorite,divmod,boucle,indice,incr,divc,octets,bin',maths:'reste,pgcd,ppcm,puissmod,parties,sommes,compo,reciproque,symetrique','inf-elec':'tau,taurl','inf-eco':'comptes',se:null,'inf-shell':'octal,masque','inf-c':'divc,incr,chainec',reseaux:'duree,mos,paquets,delai,cables,switchs,double','tr-algo':'tboucle,dicho,rangmat','tr-analyse':'lnexp,db,periode','tr-signal':'periodn,energie,transfo,dirac,conv,harmo,repli,debit','tr-physique':'scalaire,norme,coulomb,potentiel,condo,energiec,filb,laplace','tr-elec':'hexa,sommebin,c2,expo,boole','tr-bd':'cartesien'};
+ const EX={algo:'priorite,divmod,boucle,indice,incr,divc,octets,bin',maths:'reste,pgcd,ppcm,puissmod,parties,sommes,compo,reciproque,symetrique','inf-elec':'tau,taurl','inf-eco':'comptes',se:null,'inf-shell':'octal,masque','inf-c':'divc,incr,chainec',reseaux:'duree,mos,paquets,delai,cables,switchs,double,ipbarre,iphotes,ippas,ipcoupe,ipbesoin','tr-algo':'tboucle,dicho,rangmat','tr-analyse':'lnexp,db,periode','tr-signal':'periodn,energie,transfo,dirac,conv,harmo,repli,debit','tr-physique':'scalaire,norme,coulomb,potentiel,condo,energiec,filb,laplace','tr-algebre':'angle,module,somprod,cache','tr-circuits':'reqv,divu,millman,thev','tr-elec':'hexa,sommebin,c2,expo,boole','tr-bd':'cartesien'};
  const quiz=()=>{const t=melange(ids().flatMap(i=>TOUT[i].quiz)).slice(0,10);let i=0,ok=0;const rate=[];const pose=()=>{z.replaceChildren();if(i>=t.length){z.append(h('p',{class:'gros'},`${ok} sur ${t.length}`),h('p',{},rate.length?'À revoir :':'Sans faute, bravo !'),h('ul',{},rate.map(q=>h('li',{},h('a',{href:RAC+q.u,html:q.q})))),bouton('Dix autres questions',quiz,'fort'));return}
    z.append(h('p',{},`Question ${i+1} sur ${t.length}`),h('div',{class:'jauge'},h('i',{style:`width:${i/t.length*100}%`})),...qcm(t[i],j=>{j?ok++:rate.push(t[i]);const b=bouton(i+1<t.length?'Question suivante':'Voir mon score',()=>{i++;pose()},'fort');z.append(b);b.focus({preventScroll:true})}))};pose()};
  const cartes=()=>{const M=range('capl1:cartes',{}),a=ids().flatMap(i=>TOUT[i].cartes),vu=a.filter(([q])=>{const c=M[cleCarte(q)];return c&&c[1]<=jour()}),nv=a.filter(([q])=>!M[cleCarte(q)]);let l=[...melange(vu),...nv.slice(0,Math.max(0,12-vu.length))].slice(0,20),n=l.length,su=0;
