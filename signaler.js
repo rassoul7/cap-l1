@@ -1,7 +1,7 @@
 // « Signaler une erreur » : le message, la page et l'écran ouvert. Rien sur l'élève.
-addEventListener('DOMContentLoaded',()=>{if(!API)return;
- const z=h('div',{class:'signaler'}),ouvre=h('button',{type:'button',onclick:()=>montrer()},'Signaler une erreur'),d=dit();z.append(ouvre,d);$('main').append(z);
- const ta=h('textarea',{rows:4,maxlength:500,required:true,placeholder:'Exemple : la réponse de la question 2 me semble fausse.'}),e=dit(),b=h('button',{class:'fort'},'Envoyer');
+addEventListener('DOMContentLoaded',()=>{if(!API)return;const clas=!!$('#classe'); // sur le classement, on signale plutôt une photo ou un pseudo
+ const z=h('div',{class:'signaler'}),ouvre=h('button',{type:'button',onclick:()=>montrer()},clas?'Signaler un problème':'Signaler une erreur'),d=dit();z.append(ouvre,d);$('main').append(z);
+ const ta=h('textarea',{rows:4,maxlength:500,required:true,placeholder:clas?'Exemple : la photo de tel pseudo n’est pas correcte.':'Exemple : la réponse de la question 2 me semble fausse.'}),e=dit(),b=h('button',{class:'fort'},'Envoyer');
  const f=h('form',{class:'signale'},h('label',{class:'champ'},'Qu’est-ce qui ne va pas ?',ta),h('p',{class:'legende'},'Le site envoie ton message et la page où tu es, pas ton pseudo. N’écris rien de personnel.'),h('div',{class:'actions'},b,h('button',{type:'button',onclick:()=>fermer()},'Annuler')),e);
  const montrer=()=>{z.replaceChildren(f);dire(e,'');ta.focus()},fermer=m=>{z.replaceChildren(ouvre,d);dire(d,m||'','ok');ouvre.focus({preventScroll:true})};
  f.onsubmit=async x=>{x.preventDefault();b.disabled=true;dire(e,'Un instant…');const base=new URL(RAC,location.href).pathname;
