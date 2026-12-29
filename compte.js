@@ -1,10 +1,10 @@
 // Points, compte facultatif et classement. Sans adresse de serveur (API vide), seuls les points s'affichent.
 const CPT='capl1compte',compte=()=>range(CPT,null),btn=(t,f,c='')=>h('button',{type:'button',class:c,onclick:f},t);
-const recolte=()=>{const l={};for(const id of Object.keys(CATA.l))l[id]=range('capl1:'+id,{});return propre({lecons:l,reussis:range('capl1:reussis',[]),calculs:range('capl1:calculs',{}),cartes:range('capl1:cartes',{})},CATA)};
+const recolte=()=>{const l={};for(const id of Object.keys(CATA.l))l[id]=range('capl1:'+id,{});return propre({lecons:l,reussis:range('capl1:reussis',[]),calculs:range('capl1:calculs',{}),cartes:range('capl1:cartes',{}),tds:range('capl1:td',{})},CATA)};
 const trace_=p=>cleCarte(JSON.stringify(p));
 // remet dans le téléphone ce que le serveur connaît, sans effacer ce qui vient d'être fait
 function recevoir(p){const f=fusion(recolte(),propre(p,CATA),CATA);for(const[id,e]of Object.entries(f.lecons)){const a=range('capl1:'+id,{});garde('capl1:'+id,{...a,...e});if(D.cle==='capl1:'+id)Object.assign(etat,e)}
- garde('capl1:reussis',f.reussis);garde('capl1:calculs',f.calculs);garde('capl1:cartes',f.cartes);return f}
+ garde('capl1:reussis',f.reussis);garde('capl1:calculs',f.calculs);garde('capl1:cartes',f.cartes);garde('capl1:td',f.tds);return f}
 async function appel(ch,corps,o={}){const c=compte(),r=await fetch(API+ch,{method:corps?'POST':'GET',headers:{...(corps&&{'Content-Type':'application/json'}),...(c&&{Authorization:'Bearer '+c.jeton})},body:corps?JSON.stringify(corps):undefined,signal:AbortSignal.timeout(15000),...o}).catch(()=>{throw new Error('Pas de connexion. Vérifie ton réseau et réessaie.')});
  const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.erreur||'Le serveur ne répond pas. Réessaie plus tard.');e.code=r.status;throw e}return j}
 // le mot de passe reste ici : seul le résultat de ce calcul est envoyé
