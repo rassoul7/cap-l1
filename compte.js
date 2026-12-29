@@ -1,10 +1,10 @@
 // Points, compte facultatif et classement. Sans adresse de serveur (API vide), seuls les points s'affichent.
 const CPT='capl1compte',compte=()=>range(CPT,null),btn=(t,f,c='')=>h('button',{type:'button',class:c,onclick:f},t);
-const recolte=()=>{const l={};for(const id of Object.keys(CATA.l))l[id]=range('capl1:'+id,{});return propre({lecons:l,reussis:range('capl1:reussis',[]),calculs:range('capl1:calculs',{}),cartes:range('capl1:cartes',{}),tds:range('capl1:td',{}),devoirs:range('capl1:devoirs',{})},CATA)};
+const recolte=()=>{const l={};for(const id of Object.keys(CATA.l))l[id]=range('capl1:'+id,{});return propre({lecons:l,reussis:range('capl1:reussis',[]),calculs:range('capl1:calculs',{}),cartes:range('capl1:cartes',{}),tds:range('capl1:td',{}),devoirs:range('capl1:devoirs',{}),defis:range('capl1:defis',{}),jours:range('capl1:jours',[]),hints:range('capl1:hints',{})},CATA)};
 const trace_=p=>cleCarte(JSON.stringify(p));
 // remet dans le téléphone ce que le serveur connaît, sans effacer ce qui vient d'être fait
 function recevoir(p){const f=fusion(recolte(),propre(p,CATA),CATA);for(const[id,e]of Object.entries(f.lecons)){const a=range('capl1:'+id,{});garde('capl1:'+id,{...a,...e});if(D.cle==='capl1:'+id)Object.assign(etat,e)}
- garde('capl1:reussis',f.reussis);garde('capl1:calculs',f.calculs);garde('capl1:cartes',f.cartes);garde('capl1:td',f.tds);garde('capl1:devoirs',f.devoirs);return f}
+ garde('capl1:reussis',f.reussis);garde('capl1:calculs',f.calculs);garde('capl1:cartes',f.cartes);garde('capl1:td',f.tds);garde('capl1:devoirs',f.devoirs);garde('capl1:defis',f.defis);garde('capl1:jours',f.jours);garde('capl1:hints',f.hints);dispatchEvent(new Event('capl1recu'));return f}
 async function appel(ch,corps,o={}){const c=compte(),r=await fetch(API+ch,{method:corps?'POST':'GET',headers:{...(corps&&{'Content-Type':'application/json'}),...(c&&{Authorization:'Bearer '+c.jeton})},body:corps?JSON.stringify(corps):undefined,signal:AbortSignal.timeout(15000),...o}).catch(()=>{throw new Error('Pas de connexion. Vérifie ton réseau et réessaie.')});
  const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.erreur||'Le serveur ne répond pas. Réessaie plus tard.');e.code=r.status;throw e}return j}
 // le mot de passe reste ici : seul le résultat de ce calcul est envoyé
@@ -22,7 +22,7 @@ const avatar=(x,c='')=>{const s=h('span',{class:'avatar '+c,'data-l':[...x.pseud
 function pastiller(){const c=compte(),n=c?c.total:mesPoints();pastille.replaceChildren(...(c?[c.photo?avatar(c):'',h('b',{},c.pseudo),' ']:[]),n?pts(n):API?'Classement':'Mes points')}
 function feter(n){bulle.textContent=`+ ${pts(n)}`;bulle.classList.add('on');clearTimeout(feter.t);feter.t=setTimeout(()=>bulle.classList.remove('on'),2600)}
 // ---------- envoi des progrès au compte
-function synchro(o){if(!API||!compte())return Promise.resolve(false);if(enCours)return enCours;return enCours=appel('/synchro',{progres:recolte()},o).then(r=>{const c=compte();if(!c)return false;const f=recevoir(r.progres);garde(CPT,{...c,...r.moi,vu:trace_(propre(r.progres,CATA)),quand:Date.now()});vus=somme(gains(f,CATA));pastiller();return true}).catch(e=>{if(e.code===401){localStorage.removeItem(CPT);pastiller()}throw e}).finally(()=>{enCours=null})}
+function synchro(o){if(!API||!compte())return Promise.resolve(false);if(enCours)return enCours;const envoye=recolte();return enCours=appel('/synchro',{progres:envoye},o).then(r=>{const c=compte();if(!c)return false;const f=recevoir(r.progres);garde(CPT,{...c,...r.moi,vu:trace_(fusion(envoye,propre(r.progres,CATA),CATA)),quand:Date.now()});vus=somme(gains(f,CATA));pastiller();return true}).catch(e=>{if(e.code===401){localStorage.removeItem(CPT);pastiller()}throw e}).finally(()=>{enCours=null})}
 const aEnvoyer=()=>{const c=compte();return!!c&&c.vu!==trace_(recolte())},plusTard=(t=4000)=>{clearTimeout(minut);if(aEnvoyer())minut=setTimeout(()=>synchro().then(()=>plusTard()).catch(e=>{if(e.code===429)plusTard(5000)}),t)};
 addEventListener('capl1',()=>{const n=mesPoints(),d=n-vus;if(d>0){vus=n;const c=compte();if(c)garde(CPT,{...c,total:c.total+d});feter(d)}pastiller();plusTard()});
 addEventListener('online',()=>plusTard(500));addEventListener('pagehide',()=>{if(aEnvoyer()&&navigator.onLine)synchro({keepalive:true}).catch(()=>{})});

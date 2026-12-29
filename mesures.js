@@ -2,7 +2,7 @@
 (()=>{if(!API||localStorage.capl1admin||navigator.webdriver&&!localStorage.capl1test)return;
 const F='capl1mes',lire=()=>range(F,{}),noter=(t,n)=>{const f=lire();(f[t]??={})[n]=(f[t][n]||0)+1;garde(F,f)},connus=new Set(BOUTONS);let envoi=false;
 const nom=e=>{const t=e.textContent.trim().replace(/’/g,"'"),d=s=>e.closest(s);
- if(d('.nav'))return'Menu : '+t;if(d('.marque'))return'Logo Cap L1';if(d('.theme'))return'Mode clair ou sombre';if(d('.moi'))return'Mes points (en haut)';
+ if(d('[data-mes]'))return d('[data-mes]').dataset.mes;if(d('.nav'))return'Menu : '+t;if(d('.marque'))return'Logo Cap L1';if(d('.theme'))return'Mode clair ou sombre';if(d('.moi'))return'Mes points (en haut)';
  if(d('.secret'))return'Voir le mot de passe';if(e.matches('.carte'))return'Retourner une carte';if(d('.touches'))return'Clavier de l\'atelier';if(e.id==='suite')return'Commencer ou reprendre ma leçon';
  if(d('.sections'))return'Section '+(/TR$/.test(t)?'TR':'INF');if(d('.filtre'))return'Choix de matière';if(d('.choix'))return'Réponse à une question';
  if(connus.has(t))return t;
