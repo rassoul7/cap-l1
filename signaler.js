@@ -1,10 +1,12 @@
-// « Signaler une erreur » : le message, la page et l'écran ouvert. Rien sur l'élève.
+// « Signaler une erreur » : le message, la page et l'écran ouvert. Le pseudo part seulement si l'élève laisse la case cochée.
+// Sans pseudo, l'appareil garde un ticket au hasard (capl1:msgs) pour recevoir la réponse.
 addEventListener('DOMContentLoaded',()=>{if(!API)return;const clas=!!$('#classe'); // sur le classement, on signale plutôt une photo ou un pseudo
  const z=h('div',{class:'signaler'}),ouvre=h('button',{type:'button',onclick:()=>montrer()},clas?'Signaler un problème':'Signaler une erreur'),d=dit();z.append(ouvre,d);$('main').append(z);
  const ta=h('textarea',{rows:4,maxlength:500,required:true,placeholder:clas?'Exemple : la photo de tel pseudo n’est pas correcte.':'Exemple : la réponse de la question 2 me semble fausse.'}),e=dit(),b=h('button',{class:'fort'},'Envoyer');
- const f=h('form',{class:'signale'},h('label',{class:'champ'},'Qu’est-ce qui ne va pas ?',ta),h('p',{class:'legende'},'Le site envoie ton message et la page où tu es, pas ton pseudo. N’écris rien de personnel.'),h('div',{class:'actions'},b,h('button',{type:'button',onclick:()=>fermer()},'Annuler')),e);
- const montrer=()=>{z.replaceChildren(f);dire(e,'');ta.focus()},fermer=m=>{z.replaceChildren(ouvre,d);dire(d,m||'','ok');ouvre.focus({preventScroll:true})};
- f.onsubmit=async x=>{x.preventDefault();b.disabled=true;dire(e,'Un instant…');const base=new URL(RAC,location.href).pathname;
-  try{const r=await fetch(API+'/signaler',{method:'POST',body:JSON.stringify({texte:ta.value,page:location.pathname.slice(base.length).replace(/index\.html$/,''),ou:location.hash.slice(1)}),signal:AbortSignal.timeout(15000)}).catch(()=>{throw new Error('Pas de connexion. Ton message reste ici : réessaie plus tard.')});
-   if(!r.ok)throw new Error((await r.json().catch(()=>({}))).erreur||'Le serveur ne répond pas. Réessaie plus tard.');ta.value='';fermer('Merci, c’est envoyé. On va vérifier.')}
+ const coche=h('input',{type:'checkbox'}),qui=h('label',{class:'coche'},coche,h('span',{},'Envoyer avec mon pseudo')),leg=h('p',{class:'legende'}),dire_=()=>{leg.textContent=(compte()&&coche.checked?'Les autres élèves ne le verront pas.':'Ton message part sans ton nom.')+' La réponse arrivera sur l’accueil'+(compte()&&coche.checked?'.':', sur cet appareil.')};coche.checked=true;coche.onchange=dire_;
+ const f=h('form',{class:'signale'},h('label',{class:'champ'},'Qu’est-ce qui ne va pas ?',ta),qui,leg,h('div',{class:'actions'},b,h('button',{type:'button',onclick:()=>fermer()},'Annuler')),e);
+ const montrer=()=>{z.replaceChildren(f);qui.hidden=!compte();dire_();dire(e,'');ta.focus()},fermer=m=>{z.replaceChildren(ouvre,d);dire(d,m||'','ok');ouvre.focus({preventScroll:true})};
+ f.onsubmit=async x=>{x.preventDefault();b.disabled=true;dire(e,'Un instant…');const base=new URL(RAC,location.href).pathname,c=compte(),nom=c&&coche.checked;
+  try{const r=await fetch(API+'/signaler',{method:'POST',headers:nom?{Authorization:'Bearer '+c.jeton}:{},body:JSON.stringify({suivi:!nom,texte:ta.value,page:location.pathname.slice(base.length).replace(/index\.html$/,''),ou:location.hash.slice(1)}),signal:AbortSignal.timeout(15000)}).catch(()=>{throw new Error('Pas de connexion. Ton message reste ici : réessaie plus tard.')});
+   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.erreur||'Le serveur ne répond pas. Réessaie plus tard.');if(j.suivi)garde('capl1:msgs',[...tickets(),j.suivi].slice(-10));ta.value='';fermer('Merci, c’est envoyé. On va vérifier.')}
   catch(y){dire(e,y.message,'ko')}finally{b.disabled=false}}});

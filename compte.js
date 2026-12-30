@@ -22,7 +22,7 @@ const avatar=(x,c='')=>{const s=h('span',{class:'avatar '+c,'data-l':[...x.pseud
 function pastiller(){const c=compte(),n=c?c.total:mesPoints();pastille.replaceChildren(...(c?[c.photo?avatar(c):'',h('b',{},c.pseudo),' ']:[]),n?pts(n):API?'Classement':'Mes points')}
 function feter(n){bulle.textContent=`+ ${pts(n)}`;bulle.classList.add('on');clearTimeout(feter.t);feter.t=setTimeout(()=>bulle.classList.remove('on'),2600)}
 // ---------- envoi des progrès au compte
-function synchro(o){if(!API||!compte())return Promise.resolve(false);if(enCours)return enCours;const envoye=recolte();return enCours=appel('/synchro',{progres:envoye},o).then(r=>{const c=compte();if(!c)return false;const f=recevoir(r.progres);garde(CPT,{...c,...r.moi,vu:trace_(fusion(envoye,propre(r.progres,CATA),CATA)),quand:Date.now()});vus=somme(gains(f,CATA));pastiller();return true}).catch(e=>{if(e.code===401){localStorage.removeItem(CPT);pastiller()}throw e}).finally(()=>{enCours=null})}
+function synchro(o){if(!API||!compte())return Promise.resolve(false);if(enCours)return enCours;const envoye=recolte();return enCours=appel('/synchro',{progres:envoye},o).then(r=>{const c=compte();if(!c)return false;const f=recevoir(r.progres);garde(CPT,{...c,...r.moi,vu:trace_(fusion(envoye,propre(r.progres,CATA),CATA)),quand:Date.now()});vus=somme(gains(f,CATA));pastiller();courrier();return true}).catch(e=>{if(e.code===401){localStorage.removeItem(CPT);pastiller()}throw e}).finally(()=>{enCours=null})}
 const aEnvoyer=()=>{const c=compte();return!!c&&c.vu!==trace_(recolte())},plusTard=(t=4000)=>{clearTimeout(minut);if(aEnvoyer())minut=setTimeout(()=>synchro().then(()=>plusTard()).catch(e=>{if(e.code===429)plusTard(5000)}),t)};
 addEventListener('capl1',()=>{const n=mesPoints(),d=n-vus;if(d>0){vus=n;const c=compte();if(c)garde(CPT,{...c,total:c.total+d});feter(d)}pastiller();plusTard()});
 addEventListener('online',()=>plusTard(500));addEventListener('pagehide',()=>{if(aEnvoyer()&&navigator.onLine)synchro({keepalive:true}).catch(()=>{})});
@@ -31,6 +31,16 @@ pastiller();{const c=compte();if(c&&API&&(aEnvoyer()||Date.now()-(c.quand||0)>6e
 async function sortir(d){dire(d,'Un instant…');try{if(enCours)await enCours;if(aEnvoyer())await synchro();await appel('/deconnexion',{})}catch(e){if(e.code!==401){dire(d,e.code===429?'Réessaie dans quelques secondes.':'Impossible sans réseau : tes derniers progrès seraient perdus.','ko');return false}}
  clearTimeout(minut);Object.keys(localStorage).filter(k=>k.startsWith('capl1:')&&k!=='capl1:section').forEach(k=>localStorage.removeItem(k));localStorage.removeItem(CPT);return true}
 async function changerProfil(o,d){if(!await sortir(d))return;garde('capl1:section',o);location.assign(RAC+'classement/#connexion')}
+// ---------- les réponses aux messages « Signaler une erreur », en haut de l'accueil et de la page du compte
+const tickets=()=>{const l=range('capl1:msgs',[]);return Array.isArray(l)?l.filter(t=>/^[0-9a-f]{32}$/.test(t)):[]};
+async function courrier(){const pied=$('#jour')||$('#compte');if(!API||!pied)return;const c=compte(),T=tickets(),L=[];
+ // deux demandes séparées : le compte n'est jamais relié à un message envoyé sans pseudo
+ if(c&&c.msgs)try{L.push(...(await appel('/reponses',{})).liste)}catch(e){}
+ if(T.length)try{const r=await appel('/reponses',{tickets:T},{headers:{}});L.push(...r.liste);garde('capl1:msgs',tickets().filter(t=>!T.includes(t)||r.garder.includes(t)))}catch(e){}
+ let z=$('#courrier');if(!z){if(!L.length)return;z=h('div',{id:'courrier'});pied.before(z)}
+ z.replaceChildren(...L.map(x=>{const d=dit(),s=h('section',{class:'courrier'},h('h2',{},'On a répondu à ton message'),h('blockquote',{},x.texte),h('p',{class:'msg'},x.reponse),h('div',{class:'actions'},btn('J’ai lu',async e=>{const b=e.currentTarget;b.disabled=true;
+  try{await(x.ticket?appel('/reponses/vu',{ticket:x.ticket},{headers:{}}):appel('/reponses/vu',{id:x.id}));if(x.ticket)garde('capl1:msgs',tickets().filter(t=>t!==x.ticket));else{const k=compte();if(k)garde(CPT,{...k,msgs:Math.max(0,(k.msgs||0)-1)})}s.remove()}catch(y){b.disabled=false;dire(d,y.message,'ko')}},'fort')),d);return s}))}
+courrier();
 // ---------- page Classement
 function pageClassement(){const Z=$('#compte'),T=$('#tableau');let cf=(compte()||{}).filiere||SEC,cp=0,tour=0;const neuf=()=>location.hash==='#inscription',retour=()=>location.hash==='#connexion',plan=()=>location.assign(RAC);
  if(API&&neuf()&&!compte()){sessionStorage.capl1vu=1;$('.tete h1').textContent='Bienvenue sur Cap L1';$('.tete p').textContent='Les cours de première année, expliqués pas à pas, avec des exercices et des points à gagner.'}
