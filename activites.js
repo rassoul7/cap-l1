@@ -129,6 +129,19 @@ const EXOS={
  enfutur(){return trou(un(ANG.futur))},
  ensi(){return trou(un(ANG.si))},
  enexpr(){return trou(un(ANG.expr))},
+ engmod(){return trou(un(ENG.mod))},
+ engsens(){return trou(un(ENG.sens))},
+ engpas(){return trou(un(ENG.pas))},
+ engind(){return trou(un(ENG.ind))},
+ engtag(){return trou(un(ENG.tag))},
+ engrel(){return trou(un(ENG.rel))},
+ engprep(){return trou(un(ENG.prep))},
+ engmot(){return trou(un(ENG.mot))},
+ englien(){return trou(un(ENG.lien))},
+ engtel(){return trou(un(ENG.tel))},
+ engtrad(){return trou(un(ENG.trad))},
+ engsyn(){return trou(un(ENG.syn))},
+ engoral(){return trou(un(ENG.oral))},
  irregulier(){const[b,p,q,f]=un(ANG.verbes),k=Math.random()<.5,l=(k?p:q).split('/'),a=(k?q:p).split('/');return{q:`<em>${b}</em> (${f}) : quel est le ${k?'prétérit':'participe passé'} ?`,t:l,e:`Les trois formes : ${b}, ${p.replace('/',' ou ')}, ${q.replace('/',' ou ')}.`,p:[...a.filter(x=>!l.includes(x)).map(x=>[x,k?'Ça, c’est le participe passé.':'Ça, c’est le prétérit.']),...(l.includes(b)?[]:[[b,'Ça, c’est la base verbale.']]),[b+'ed','Ce verbe est irrégulier : pas de -ed.']]}},
  materiel(){const[f,e,...a]=un(ANG.mots);return{q:`Comment dit-on « ${f} » en anglais ?`,t:[e,...a],e:'',p:[]}},
  sigle(){const[s,l]=un(ANG.sigles),m=l.split(' '),k=ent(0,m.length-1);return{q:`${s} : ${m.map((x,i)=>i===k?'▢':x).join(' ')}. Quel mot manque ?`,t:[m[k]],e:`${s} = ${l}.`,p:[]}},
@@ -165,6 +178,133 @@ const EXOS={
 };
 // ---------- anglais : [phrase, réponses, explication, [erreur, message]…]
 const trou=([q,t,e,...p])=>({q:q.replace(/_/g,'▢'),t:t.split('/'),e,p});
+const ENG={mod:[
+ ['Tomorrow, she _ to come. (can)','will be able','Can au futur : will be able to.',['can','Il faut le futur.'],['will can','Deux modaux ne se suivent jamais.']],
+ ['You will _ to use a calculator. (may)','be allowed','May au futur : will be allowed to.',['may','Deux modaux ne se suivent jamais.'],['be able','Be able : en être capable. Ici, on donne le droit.']],
+ ['We _ restart the server last night. (must)','had to','Must au passé : had to.',['must','Last night : il faut le passé.'],['musted','Un modal ne prend jamais -ed.']],
+ ['When he was five, he _ read. (can)','could','Can au passé : could.',['can','C’est au passé.'],['canned','Un modal ne prend jamais -ed.']],
+ ['She must _ her password. (change)','change','Must + base verbale.',['to change','Pas de to après must.'],['changes','Le verbe reste nu.']],
+ ['He _ swim, he never learned. (can, négatif)','can\'t','Pas de do avec un modal : can’t.',['doesn\'t can','Pas de do avec un modal.'],['cans not','Pas de -s à un modal.']],
+ ['Next year, I _ to pay for it. (must)','will have','Must au futur : will have to.',['must','Must n’a pas de futur.'],['will must','Deux modaux ne se suivent jamais.']],
+ ['You ought _ your parents. (call)','to call','Ought garde son to.',['call','Ought est le seul à garder son to.']]],
+sens:[
+ ['_ I help you with your bag? (je propose)','Shall/Can/May','Shall I… : je propose mon aide.',['Must','Must voudrait dire : suis-je obligé ?']],
+ ['You _ smoke in the lab. It is forbidden.','mustn\'t/can\'t/shall not','C’est interdit : mustn’t.',['don\'t have to','Don’t have to : ce n’est pas obligé.']],
+ ['The lights are off. They _ be out. (déduction)','must','On devine : must.',['shall','Shall sert à proposer ou à décider.']],
+ ['You look tired. You _ sleep more. (conseil)','should','Un conseil : should.',['shall','Shall : une règle ou une proposition.'],['must','C’est plus fort qu’un conseil.']],
+ ['It’s Sunday, you _ get up early. (pas obligé)','don\'t have to/needn\'t','Pas obligé : don’t have to.',['mustn\'t','Mustn’t : c’est interdit !']],
+ ['You had _ hurry, the bus is leaving.','better','You had better + base verbale.',['rather','C’est would rather. Avec had : better.']],
+ ['I would _ stay than go out. (préférence)','rather','Would rather… than…',['better','C’est had better. Avec would : rather.']],
+ ['Children _ to respect the elderly. (devoir moral)','ought','Ought to : un devoir moral.',['should','Should ne prend pas de to.']]],
+pas:[
+ ['The app _ every month. (update)','is updated','Présent : is + participe passé.',['updates','L’application ne se met pas à jour toute seule : passif.'],['is updating','Every month : une habitude.']],
+ ['The server _ last week. (repair)','was repaired','Prétérit : was + participe passé.',['repaired','Le serveur subit l’action : il manque was.']],
+ ['The files _ yesterday. (steal)','were stolen','Files est au pluriel : were. Steal, stole, stolen.',['was stolen','Files est au pluriel.'],['stole','Les fichiers subissent l’action : were stolen.']],
+ ['The new site _ next Monday. (launch)','will be launched','Futur : will be + participe passé.',['will launch','Le site ne se lance pas lui-même.'],['will launched','Il manque be.']],
+ ['Quiet, please: the network _ right now. (test)','is being tested','En cours : is being + participe passé.',['is testing','Le réseau subit le test.'],['is tested','Right now : is being.']],
+ ['Good news: the bug _ already. (fix)','has been fixed','Already : has been + participe passé.',['has fixed','Il manque been.']],
+ ['This form must _ in blue. (write)','be written','Modal + be + participe passé.',['written','Il manque be.'],['be wrote','Write, wrote, written.']],
+ ['Wolof _ in Senegal. (speak)','is spoken','« On parle » : is spoken.',['speaks','Une langue ne parle pas.'],['is spoke','Speak, spoke, spoken.']]],
+ind:[
+ ['“I am busy.” He said he _ busy.','was','Am devient was.',['is','On recule d’un temps.'],['am','He : et on recule d’un temps.']],
+ ['“I will help.” She said she _ help.','would','Will devient would.',['will','On recule d’un temps.']],
+ ['“I can wait.” He said he _ wait.','could/was able to','Can devient could.',['can','On recule d’un temps.']],
+ ['“We have won!” They said they _ won.','had','Have devient had.',['have','On recule d’un temps.']],
+ ['“I lost my key.” She said she _ her key. (lose)','had lost','Prétérit → had + participe passé.',['has lost','C’est had, pas has.']],
+ ['“I’ll call tomorrow.” He said he would call the _ day.','next/following','Tomorrow devient the next day.',['before','The day before, c’est la veille.']],
+ ['“Sit down.” The teacher told us _ down.','to sit','Un ordre : told + personne + to.',['sit','Il manque to.']],
+ ['“Don’t move.” He told me _ to move.','not','Une interdiction : told me not to…',['don\'t','On dit not to, pas don’t to.']],
+ ['She _ me that the shop was closed. (say ou tell)','told','Il y a une personne, me : told.',['said','Said ne prend pas de personne directement.']]],
+tag:[
+ ['It’s hot, _?','isn\'t it','Is → isn’t.',['is it','La phrase est positive : le tag est négatif.']],
+ ['She doesn’t smoke, _?','does she','Doesn’t → does.',['doesn\'t she','La phrase est négative : le tag est positif.']],
+ ['They work together, _?','don\'t they','Work, sans auxiliaire : don’t.',['aren\'t they','Il n’y a pas de be ici.'],['doesn\'t they','They : don’t.']],
+ ['Omar lost the match, _?','didn\'t he','Lost : prétérit, donc didn’t.',['doesn\'t he','Lost est au passé.'],['didn\'t Omar','On met un pronom : he.']],
+ ['You can drive, _?','can\'t you','On reprend can.',['don\'t you','Il y a déjà un modal : can.']],
+ ['Let’s eat, _?','shall we','Let’s va toujours avec shall we.',['don\'t we','Let’s : shall we.']],
+ ['I’m right, _?','aren\'t I','Le cas bizarre : aren’t I.',['am not I','On dit aren’t I.']],
+ ['He never answers, _?','does he','Never est déjà négatif.',['doesn\'t he','Never est déjà négatif : tag positif.']],
+ ['We’ve met before, _?','haven\'t we','’ve = have.',['didn\'t we','’ve, c’est have.']]],
+rel:[
+ ['The man _ fixed my phone is kind.','who/that','Une personne : who.',['which','Which, c’est pour une chose.']],
+ ['A printer is a machine _ prints documents.','which/that','Une chose : which ou that.',['who','Who, c’est pour une personne.'],['whose','Whose : à qui c’est.']],
+ ['The girl _ bag was stolen is crying.','whose','Le sac de la fille : whose.',['who','Le sac est à elle : whose.']],
+ ['This is the lab _ we study.','where','Un lieu : where.',['which','On étudie dans ce lieu : where.']],
+ ['My phone, _ is new, is already broken.','which','Entre virgules, une chose : which.',['that','Jamais that entre virgules.']],
+ ['Mrs Ba, _ lives next door, is a doctor.','who','Entre virgules, une personne : who.',['that','Jamais that entre virgules.']],
+ ['The virus _ attacked us came by e-mail.','which/that','Une chose : which ou that.',['who','Un virus informatique est une chose.']]],
+prep:[
+ ['The result depends _ the data.','on','Depend on.',['of','C’est le français : « dépendre de ».'],['from','Depend on.']],
+ ['Our photos are stored _ the cloud.','in','In the cloud.',['on','On dit in the cloud.']],
+ ['The class starts _ 8 a.m.','at','Une heure : at.',['on','On, c’est pour un jour.'],['in','In, c’est pour un mois ou une année.']],
+ ['The party is _ Saturday.','on','Un jour : on.',['at','At, c’est pour une heure.'],['in','In, c’est pour un mois ou une année.']],
+ ['She was born _ 2007.','in','Une année : in.',['on','On, c’est pour un jour.'],['at','At, c’est pour une heure.']],
+ ['An antivirus protects you _ malware.','from/against','Protect from, ou against.',['of','C’est le français : « protéger de ».']],
+ ['He is good _ drawing.','at','Good at.',['in','On dit good at.']],
+ ['Are you interested _ music?','in','Interested in.',['by','On dit interested in.']],
+ ['I listen _ the radio every day.','to','Listen to.',['at','On dit listen to.']],
+ ['This photo was taken _ my sister.','by','Au passif, « par » : by.',['from','« Par quelqu’un » : by.']]],
+mot:[
+ ['Le nom qui vient de « develop » : _','development','-ment.',['developer','Developer, c’est la personne.']],
+ ['Le nom qui vient de « connect » : _','connection','-ion.',['connecting','Le nom se fait en -ion.']],
+ ['Le nom qui vient de « secure » : _','security','-ity.',['secureness','Secure donne security.']],
+ ['Le contraire de « possible » : _','impossible','Devant p : im-.',['unpossible','Devant p : im-.']],
+ ['Le contraire de « legal » : _','illegal','Devant l : il-.',['unlegal','Devant l : il-.'],['inlegal','In- devient il- devant l.']],
+ ['Le contraire de « agree » : _','disagree','Dis-.',['unagree','Agree prend dis-.']],
+ ['L’adverbe de « quick » : _','quickly','-ly.',['quick','Il faut la terminaison -ly.']],
+ ['Le nom qui vient de « happy » : _','happiness','Le y devient i, puis -ness.',['happyness','Le y devient i.']],
+ ['L’adjectif « sans fil » : _','wireless','-less : sans.',['wireful','-ful : plein de.']],
+ ['Le pluriel de « criterion » : _','criteria','-on devient -a.',['criterions','-on devient -a.']],
+ ['Le nom qui vient de « analyse » : _','analysis','Analysis, au pluriel analyses.',['analyse','Analyse est le verbe.'],['analyses','C’est le pluriel.']]],
+lien:[
+ ['_ it was late, she kept working. (bien que)','Although/Though/Even though','Although + une phrase.',['Despite','Despite est suivi d’un nom ou de -ing.']],
+ ['_ the heat, they played. (malgré)','Despite','Despite + un nom.',['Although','Although est suivi d’une phrase.'],['Despite of','Jamais « despite of ».']],
+ ['We were late _ of the traffic. (à cause)','because','Because of + un nom.',['due','C’est due to.']],
+ ['The battery was dead; _, I couldn’t call. (donc)','therefore/so/as a result','Therefore, so ou as a result : la conséquence.',['however','However : cependant.'],['because','Because : la cause.']],
+ ['_ you hurry, you will miss the bus. (sauf si)','Unless','Unless = if you don’t.',['If','Il faut « sauf si ».']],
+ ['Take an umbrella in _ it rains. (au cas où)','case','In case : au cas où.',['order','In order to : pour.']],
+ ['I save money in _ to buy a laptop. (pour)','order','In order to + verbe.',['case','In case : au cas où.']],
+ ['Neither Ali _ Sokhna has a car.','nor','Neither… nor…',['or','Avec neither : nor.'],['and','And va avec both.']],
+ ['She is shy, _ her brother talks all day. (alors que)','whereas/while','Whereas : pour comparer.',['because','Because : la cause.']]],
+tel:[
+ ['Hello, _ is Khady speaking.','this','This is… au téléphone.',['I','On dit this is…'],['here','On dit this is…']],
+ ['I’d like to speak _ the manager.','to/with','Speak to somebody.',['at','On dit speak to.']],
+ ['Please _ on, I’ll check. (ne quittez pas)','hold/hang','Hold on.',['wait','Hold on, ou hold the line.']],
+ ['I’ll put you _ to her office. (je vous passe)','through','Put through : passer un appel.',['on','C’est put through.']],
+ ['Can I _ a message? (celui qui écoute)','take','Celui qui écoute takes a message.',['leave','Celui qui appelle leaves a message.']],
+ ['She’s out. Would you like to _ a message?','leave','Celui qui appelle leaves a message.',['take','C’est celui qui écoute qui le prend.']],
+ ['I’ll call you _ in ten minutes. (rappeler)','back','Call back : rappeler.',['again','On dit call back.']],
+ ['Could you _ your name? S-O-W? (épeler)','spell','To spell : épeler.',['say','Lettre par lettre : spell.']],
+ ['He got angry and _ up. (raccrocher, au passé)','hung','Hang up : hung au passé.',['hanged','Au téléphone : hung.'],['hang','C’est au passé : hung.']]],
+trad:[
+ ['mettre à jour = to _','update','To update.',['upgrade','Upgrade : passer à une version supérieure.']],
+ ['sauvegarder = to back _','up','To back up.',['down','Back down : céder.']],
+ ['la date limite = the _','deadline','The deadline.',['limit','On dit the deadline.']],
+ ['actuellement = _','currently','Currently.',['actually','Actually : en fait. C’est un faux ami !']],
+ ['« actually » = en _','fait','Actually : en fait.',['ce moment','Ça, c’est currently.']],
+ ['« library » = une _','bibliothèque/bibliotheque','Une librairie : bookshop.',['librairie','Faux ami ! Une librairie : bookshop.']],
+ ['« eventually » = _','finalement/à la fin','Eventually : finalement.',['éventuellement','Faux ami ! Éventuellement : possibly.']],
+ ['un ingénieur = an _','engineer','Engineer, avec deux e.',['ingenior','On écrit engineer.'],['ingeneer','On écrit engineer.']],
+ ['le réseau de l’école = the school _','network','Pas de « of » : the school network.',['net','Un réseau : a network.']],
+ ['améliorer = to _','improve/enhance','To improve.',['ameliorate','Le mot existe, mais on dit to improve.']]],
+syn:[
+ ['to enhance : _ (améliorer)','to improve/improve','To enhance = to improve.',['to increase','To increase : augmenter.']],
+ ['to hinder : to slow _','down','To hinder : ralentir, gêner.',['up','To speed up : accélérer.']],
+ ['reliance on = dépendance _ (un mot)','à/a','Reliance on : la dépendance à.',['on','En français : dépendance à.']],
+ ['« swift » : lent ou rapide ? _','rapide','Swift growth : une croissance rapide.',['lent','Swift : rapide.']],
+ ['« scarce » : rare ou fréquent ? _','rare','Scarce : il n’y en a pas assez.',['fréquent','Scarce : rare.']],
+ ['« growth » vient du verbe to _','grow','Grow, growth.',['growth','Growth est le nom.']],
+ ['Quote the passage = _ le passage','recopie/recopier/cite/citer','To quote : citer.',['traduis','Traduire : to translate.']],
+ ['« to increase » : augmenter ou baisser ? _','augmenter','To decrease : baisser.',['baisser','Baisser : to decrease.']]],
+oral:[
+ ['Today, I’m going to talk _ football.','about','Talk about.',['of','On dit talk about.'],['on','On dit talk about.']],
+ ['My talk is divided _ three parts.','into','Divided into.',['in','On dit divided into.']],
+ ['As you can _ on this slide… (voir)','see','As you can see.',['look','On dit see.']],
+ ['Let’s _ on to the next point. (avancer)','move','Move on to : passer à.',['go','On dit surtout move on to.']],
+ ['_ to this chart, sales are rising. (d’après)','According','According to.',['After','D’après, pour une source : according to.']],
+ ['To sum _, water is precious. (en résumé)','up','To sum up.',['it','On dit to sum up.']],
+ ['Thank you _ your attention.','for','Thank you for.',['of','On dit thank you for.']],
+ ['In other _, it is free. (autrement dit)','words','In other words.',['word','Au pluriel : words.']]]};
 const ANG={present:[
  ['Every morning, Awa _ her emails. (check)','checks','Every morning : une habitude, donc présent simple, avec -s.',['check','Awa = she : il manque le -s.'],['is checking','Every morning annonce une habitude, pas une action en cours.']],
  ['Look! The printer _ smoke. (make)','is making','Look! : ça se passe sous tes yeux, donc be + -ing.',['makes','Look! annonce une action en cours.']],
@@ -319,6 +459,25 @@ const arcG=(p,q,o={})=>{const c=o.c||B,e=o.e||2,r=o.r||17;if(p===q){const[x,y]=p
  const L=Math.hypot(q[0]-p[0],q[1]-p[1]),u=(q[0]-p[0])/L,w_=(q[1]-p[1])/L,d=o.retour?18:0,m=[(p[0]+q[0])/2-w_*d,(p[1]+q[1])/2+u*d],n=(a,b)=>{const l=Math.hypot(b[0]-a[0],b[1]-a[1]);return[(b[0]-a[0])/l,(b[1]-a[1])/l]},f=n(p,m),g=n(m,q),A=[p[0]+f[0]*r,p[1]+f[1]*r],Z=[q[0]-g[0]*(r+2),q[1]-g[1]*(r+2)],k=Math.atan2(g[1],g[0]);
  return v('g',{},v('path',{d:`M${A}Q${m} ${Z}`,fill:'none',stroke:c,'stroke-width':e}),v('path',{d:`M${Z[0]} ${Z[1]}l${-9*Math.cos(k-.45)} ${-9*Math.sin(k-.45)}M${Z[0]} ${Z[1]}l${-9*Math.cos(k+.45)} ${-9*Math.sin(k+.45)}`,fill:'none',stroke:c,'stroke-width':e}),o.t!=null?v('g',{},v('circle',{cx:m[0],cy:m[1],r:11,fill:'#fff'}),mot(m[0],m[1]+5,o.t,N,14)):'')};
 const sommet=([x,y],n,f,nom,act,t2)=>touchable(v('g',{},v('circle',{cx:x,cy:y,r:23,fill:'transparent'}),v('circle',{cx:x,cy:y,r:17,fill:f||'#fff',stroke:B,'stroke-width':2}),mot(x,y+5,n,f===B?'#fff':N,15),t2!=null?mot(x+22,y-14,t2,'#565E66',12):''),nom,act);
+Object.assign(W,{
+engmodw(w){const M=[['can','can','can’t','could','couldn’t','able','Savoir, pouvoir.'],['may','may','may not','was allowed to','wasn’t allowed to','allowed','Avoir le droit.'],['must','must','mustn’t','had to','wasn’t allowed to','have','Être obligé. Nié : c’est interdit.']],B_=x=>h('strong',{},x),c=h('div',{class:'calc','aria-live':'polite'});let m=0,t=1,f=0;
+ const maj=()=>{const[n,pr,ng,pa,pn,eq,u]=M[m];let l;const V='print the file',eqv=m===2?(f===1?'be allowed to':'have to'):'be '+eq+' to';
+  if(t===1)l=f===2?[B_(pr[0].toUpperCase()+pr.slice(1)),' she '+V+'?']:['She ',B_(f?ng:pr),' '+V+'.'];
+  else if(t===0)l=f===2?(m===0?[B_('Could'),' she '+V+'?']:m===1?[B_('Was'),' she ',B_('allowed to'),' '+V+'?']:[B_('Did'),' she ',B_('have to'),' '+V+'?']):['She ',B_(f?pn:pa),' '+V+'.'];
+  else l=f===2?[B_('Will'),' she ',B_(eqv),' '+V+'?']:['She ',B_((f?'won’t ':'will ')+eqv),' '+V+'.'];
+  c.replaceChildren(h('p',{class:'gros',lang:'en'},l),h('p',{},t===1?u:t===2?'Au futur, on prend l’équivalent : '+eqv+'.':m===0?'Can a son propre passé : could.':m===1?'Pour une permission passée, on prend be allowed to.':f===1?'Une interdiction passée : wasn’t allowed to.':'Must au passé : had to.'))};
+ maj();w.append(titre('La machine à modaux'),rang(M.map(x=>x[0]),i=>{m=i;maj()}),rang(['Passé','Présent','Futur'],i=>{t=i;maj()},1),rang(['Affirmer','Nier','Demander'],i=>{f=i;maj()}),c)},
+engpasw(w){const V=[['The team','test','tests','testing','tested','tested','the app',0],['Our teacher','choose','chooses','choosing','chose','chosen','the winners',1],['Awa','write','writes','writing','wrote','written','the code',0]],T=['Présent','En cours','Prétérit','Present perfect','Futur','Avec must'],B_=x=>h('strong',{},x),c=h('div',{class:'calc','aria-live':'polite'});let k=0,t=0;
+ const maj=()=>{const[s,b,bs,ing,p,pp,o,pl]=V[k],a=[bs,'is '+ing,p,'has '+pp,'will '+b,'must '+b][t],be=[pl?'are':'is',pl?'are being':'is being',pl?'were':'was',pl?'have been':'has been','will be','must be'][t],par=s==='Awa'?'Awa':s[0].toLowerCase()+s.slice(1);
+  c.replaceChildren(h('p',{lang:'en'},'Actif : '+s+' ',B_(a),' '+o+'.'),h('p',{class:'gros',lang:'en'},o[0].toUpperCase()+o.slice(1)+' ',B_(be),' ',B_(pp),' by '+par+'.'),h('p',{},'« '+be+' » porte le temps. « '+pp+' » ne change jamais.'))};
+ maj();w.append(titre('Retourne la phrase'),rang(V.map(x=>x[1]),i=>{k=i;maj()}),rang(T,i=>{t=i;maj()}),c)},
+engindw(w){const P=[['I work here.','he worked there.','work → worked, here → there'],['I am waiting.','he was waiting.','am → was'],['I saw her yesterday.','he had seen her the day before.','saw → had seen, yesterday → the day before'],['I have lost my key.','he had lost his key.','have → had, my → his'],['I will come tomorrow.','he would come the next day.','will → would, tomorrow → the next day'],['I can help you.','he could help me.','can → could, you → me'],['I must leave now.','he had to leave then.','must → had to, now → then']],c=h('div',{class:'calc','aria-live':'polite'});let k=0,r=0;
+ const b=h('button',{type:'button',class:'fort',style:'margin-top:12px'},'Rapporter'),maj=()=>{const[d,i,x]=P[k];b.textContent=r?'Phrase suivante':'Rapporter';c.replaceChildren(h('p',{class:'gros',lang:'en'},'Ali: “'+d+'”'),r?h('p',{class:'gros',lang:'en'},'Ali said that ',h('strong',{},i)):h('p',{},'Dis la phrase dans ta tête, puis touche « Rapporter ».'),r?h('p',{},x+'. Et I devient he.'):'')};
+ b.onclick=()=>{if(r)k=(k+1)%P.length;r=!r;maj()};maj();w.append(titre('Il a dit que…'),c,b)},
+engtagw(w){const S=[['You','you'],['Awa','she'],['The boys','they']],T=[['do','work here','works here'],['did','worked here','worked here'],['be','late','late'],['will','win','win'],['can','swim','swim']],N={do:'don’t',does:'doesn’t',did:'didn’t',are:'aren’t',is:'isn’t',will:'won’t',can:'can’t'},B_=x=>h('strong',{},x),c=h('div',{class:'calc','aria-live':'polite'});let s=0,t=0,n=0;
+ const maj=()=>{const[nom,pr]=S[s],[a0,v0,v3]=T[t],sg_=s===1,a=a0==='do'?(sg_?'does':'do'):a0==='be'?(sg_?'is':'are'):a0,nu=!n&&(a0==='do'||a0==='did'),base=a0==='do'||a0==='did'?'work here':v0,ph=nu?(sg_?v3:v0):(n?N[a]:a)+' '+base;
+  c.replaceChildren(h('p',{class:'gros',lang:'en'},nom+' '+ph+', ',B_((n?a:N[a])+' '+pr+'?')),h('p',{},n?'La phrase est négative : le tag est positif.':'La phrase est positive : le tag est négatif.'+(nu?' Pas d’auxiliaire : on prend '+a+'.':'')))};
+ maj();w.append(titre('Le miroir'),rang(S.map(x=>x[0]),i=>{s=i;maj()}),rang(['work','worked','be','will','can'],i=>{t=i;maj()}),rang(['Affirmer','Nier'],i=>{n=i;maj()}),c)}});
 Object.assign(W,{
 phrase(w,groupe){const S=[['I','I'],['She','she'],['They','they']],V=[['work','works','working','worked','worked','on the project'],['write','writes','writing','wrote','written','the code'],['fix','fixes','fixing','fixed','fixed','the printer']];
  // nom, repère de temps, quand l'utiliser, frise : croix [x] ou durée [x1, x2] (0 = passé, 160 = maintenant, 320 = futur)
