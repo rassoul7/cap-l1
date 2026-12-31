@@ -6,7 +6,7 @@ const nom=e=>{const t=e.textContent.trim().replace(/’/g,"'"),d=s=>e.closest(s)
  if(d('.secret'))return'Voir le mot de passe';if(e.matches('.carte'))return'Retourner une carte';if(d('.touches'))return'Clavier de l\'atelier';if(e.id==='suite')return'Commencer ou reprendre ma leçon';
  if(d('.sections'))return'Section '+(/TR$/.test(t)?'TR':'INF');if(d('.filtre'))return'Choix de matière';if(d('.choix'))return'Réponse à une question';
  if(connus.has(t))return t;
- if(e.tagName==='A')return d('[data-id]')?'Leçon choisie dans le plan':d('.lex')?'Leçon ouverte depuis le lexique':/\.pdf/.test(e.href)?'Version PDF':'Autre lien';
+ if(e.tagName==='A')return d('[data-mat]')?'Matière choisie à l\'accueil':d('[data-pas]')&&!d('[data-id]')?'TD ou Hint choisi dans la matière':d('[data-id]')?'Leçon choisie dans le plan':d('.lex')?'Leçon ouverte depuis le lexique':/\.pdf/.test(e.href)?'Version PDF':'Autre lien';
  return d('.w')?'Manipulation dans un exercice':D.cle&&!d('.etape')?'Partie choisie au sommaire':'Autre bouton'};
 async function envoyer(){if(envoi||!navigator.onLine)return;const f=lire();if(!Object.keys(f).length)return;envoi=true;localStorage.removeItem(F);
  // sans réponse du serveur, on remet les nombres de côté pour la prochaine fois

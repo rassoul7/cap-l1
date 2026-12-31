@@ -40,10 +40,8 @@ const tache=c=>{const k=c[0],id=c.slice(2);if(k==='l'){const l=LECONS.find(x=>x.
  if(k==='t'){const[s,p]=id.split('/'),t=TDS.find(x=>x.id===s);return t&&{t:`TD : ${t.t}, ${p==='1'?'première':'deuxième'} moitié`,u:t.u,fait:nbTD(s)>=(p==='1'?Math.ceil(t.n/2):t.n)}}
  if(k==='d'){const d=DEVOIRS.find(x=>x.id===id);return d&&{t:'Un Hint complet : '+d.t,u:d.u,fait:range('capl1:devoirs',{})[id]!=null}}
  return{t:'Tes cartes et un quiz',u:`entrainement/?m=${id}&v=cartes`,fait:null}};
-// chaque TD vient après la dernière leçon dont il a besoin
-function reste(m){const L=LECONS.filter(l=>l.m===m),T=TDS.filter(t=>t.m.includes(m)),ids=[],td=t=>ids.push(`t:${t.id}/1`,`t:${t.id}/2`),fin=t=>Math.max(-1,...t.l.map(x=>L.findIndex(l=>l.id===x)));
- L.forEach((l,i)=>{ids.push('l:'+l.id);T.filter(t=>fin(t)===i).forEach(td)});T.filter(t=>fin(t)<0).forEach(td);const f=c=>!tache(c).fait;
- return{main:ids.filter(f),hb:DEVOIRS.filter(d=>d.m.includes(m)).map(d=>'d:'+d.id).filter(f)}}
+// l'ordre est celui du parcours de la matière
+function reste(m){const P=PARCOURS[m]||[],f=c=>!tache(c).fait;return{main:P.filter(c=>c[0]!=='d').flatMap(c=>c[0]==='t'?[c+'/1',c+'/2']:[c]).filter(f),hb:P.filter(c=>c[0]==='d').filter(f)}}
 // D jours de travail : leçons et TD, un Hint complet l'avant-veille, une révision légère la veille. Trop de travail : on garde l'essentiel.
 function repartir(m,D,main,hb){const J=Array.from({length:D},()=>[]),R=Math.max(1,D-2);let T=[...main,...hb.slice(1)];
  if(T.length>R*4)T=T.filter(c=>!/^t:.*\/2$/.test(c));if(T.length>R*4)T=T.filter(c=>c[0]==='l');if(D===1)T=T.slice(0,3);
@@ -79,7 +77,7 @@ function pageHint(){const z=$('#programmes'),a=$('#ajout');z.hidden=a.hidden=!ch
  a.replaceChildren(L.length?h('h2',{},'Ajouter un Hint'):'',f)}
 
 // ---------- accueil du jour
-function accueil(){const z=$('#jour'),une=$('.une');z.hidden=!choisi;une.hidden=!!choisi;const act=$('#suite').closest('.actions');if(!choisi){$('.chapo').after(act);return}
+function accueil(){const z=$('#jour'),une=$('.une');z.hidden=!choisi;une.hidden=!!choisi;const s=$('#suite');if(!choisi){$('.une .actions').append(s);return}
  const c=compte(),auj=jour(),n=range('capl1:defis',{})[auj],e=range('capl1:defi',null),nc=e&&e.j===auj?e.r.length:0,M=range('capl1:cartes',{}),cartes=[...new Set(SECS[SEC].m.flatMap(k=>CARTES[k].split(' ')))].filter(k=>M[k]&&M[k][1]<=auj).length,H=HL()[0];
  const ligne=(cl,u,t,s,et,mes)=>h('li',{class:cl},h('a',{href:u,'data-mes':'Accueil : '+mes},h('i',{'aria-hidden':'true'}),h('span',{},h('b',{},t),h('small',{},s)),et?h('small',{class:'etat'},et):null));
  const L=[ligne(n!=null?'fini':nc?'encours':'afaire','defi/','Défi du jour',n!=null?'Prochain défi demain.':'5 questions, 2 minutes.',n!=null?`${n} sur 5`:nc?`Question ${Math.min(nc+1,5)}`:'À faire','défi')];
@@ -88,7 +86,7 @@ function accueil(){const z=$('#jour'),une=$('.une');z.hidden=!choisi;une.hidden=
   L.push(ligne(tout?'fini':f?'encours':'afaire','prochain-hint/',`Hint ${MAT(H[0])}, ${dans(H[1]-auj)}`,tout?'C’est fait pour aujourd’hui.':r?r.t+'.':'Relis tes cartes, puis vas-y tranquille.',t.length?`${f} sur ${t.length}`:'','prochain Hint'))}
  else L.push(ligne('afaire','prochain-hint/','Mon prochain Hint','Donne la date, tu auras un programme par jour.','','prochain Hint'));
  const d=$('.duel',z)||h('section',{class:'duel',hidden:true});
- z.replaceChildren(h('h1',{},c?`Bonjour ${c.pseudo}`:'Bonjour'),carteSerie(),h('div',{class:'dujour'},h('ol',{class:'ligne'},L),act),d);duel(d)}
+ z.replaceChildren(h('h1',{},c?`Bonjour ${c.pseudo}`:'Bonjour'),h('div',{class:'dujour'},carteEtape(prochaine(),s),h('ol',{class:'ligne'},L)),carteSerie(),d);duel(d)}
 let vu=jour();const page=$('#jour')?accueil:$('#defi')?defi:$('#programmes')?pageHint:null;
 if(page){suivre.push(page);page();const neuf=()=>{if(page!==defi){page();feu()}else if(vu!==jour()){defi();feu()}vu=jour()};if(page!==defi)addEventListener('capl1recu',()=>{if(!document.activeElement?.closest('#ajout'))page()});else addEventListener('capl1recu',()=>{if(range('capl1:defis',{})[jour()]!=null&&!$('.score'))defi()});
  addEventListener('pageshow',e=>{if(e.persisted)neuf()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&vu!==jour())neuf()})}
