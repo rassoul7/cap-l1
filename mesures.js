@@ -12,7 +12,7 @@ async function envoyer(){if(envoi||!navigator.onLine)return;const f=lire();if(!O
  // sans réponse du serveur, on remet les nombres de côté pour la prochaine fois
  try{const r=await fetch(API+'/mesures',{method:'POST',body:JSON.stringify(f),keepalive:true});if(r.status===429||r.status>=500)throw 0}
  catch(e){const g=lire();for(const t in f)for(const n in f[t])(g[t]??={})[n]=Math.min(50,(g[t][n]||0)+f[t][n]);garde(F,g)}finally{envoi=false}}
-const vue=()=>{const base=new URL(RAC,location.href).pathname;let p=location.pathname.slice(base.length).replace(/index\.html$/,'');if(p==='classement/'&&location.hash==='#inscription')p='inscription';noter('p',p||'accueil');
+const vue=()=>{const base=new URL(RAC,location.href).pathname;let p=location.pathname.slice(base.length).replace(/index\.html$/,'');if(p==='classement/'&&location.hash==='#inscription')p='inscription';noter('p',p||(document.documentElement.classList.contains('arrive')?'presentation/':'accueil'));
  const j=Math.floor(Date.now()/864e5),a=+localStorage.capl1jour||0;if(a!==j){if(!a)noter('v','nouveau');localStorage.capl1jour=j;noter('v','visiteur');noter('v',matchMedia('(pointer:coarse)').matches?'telephone':'ordinateur');noter('v',SEC==='tr'?'tr':'inf')}};
 vue();addEventListener('pageshow',e=>{if(e.persisted)vue()});
 document.addEventListener('click',e=>{const x=e.target.closest?.('button,a,summary,label.bouton');if(x)noter('b',nom(x))},true);

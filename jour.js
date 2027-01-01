@@ -7,7 +7,7 @@ const flamme=(c='')=>h('span',{class:'flamme '+c,'aria-hidden':'true',html:'<svg
 function serie(jours=A(),auj=jour()){const S=new Set(jours),debut=Math.min(...jours,auj),fait=S.has(auj),pris=new Map();let n=0;
  for(let j=fait?auj:auj-1;j>=debut;j--){if(S.has(j))n++;else if(!pris.has(lundi(j)))pris.set(lundi(j),j);else break}
  if(!n)pris.clear();return{n,fait,pris:new Set(pris.values()),auj}}
-window.serieDe=serie; // le suivi affiche la même flamme que l'élève
+window.serieDe=serie;window.flammeDe=flamme; // le suivi affiche la même flamme que l'élève
 const record=()=>{const l=A();return Math.max(0,...l.map(j=>serie(l.filter(x=>x<=j),j).n))};
 const semaine_=s=>{const L=lundi(s.auj),S=new Set(A());return h('ol',{class:'sem'},['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'].map((t,i)=>{const j=L+i,e=S.has(j)?'oui':j===s.auj?'ici':j>s.auj?'':s.pris.has(j)?'pardon':'non';
  return h('li',{class:e,'aria-label':`${t} : ${{oui:'fait',ici:'à faire',pardon:'jour pardonné',non:'manqué'}[e]||'à venir'}`},h('small',{'aria-hidden':'true'},t[0].toUpperCase()),e==='oui'?flamme():h('i',{'aria-hidden':'true'}))}))};
