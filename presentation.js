@@ -1,9 +1,11 @@
 // La page d'arrivée, pour quelqu'un de nouveau : de petits extraits du site qui se jouent tout seuls.
-(()=>{const L=$('.landing');if(!L||!document.documentElement.classList.contains('arrive'))return;
+(()=>{const L=$('.landing');if(!L)return;const entre=()=>{try{sessionStorage.capl1entre=1}catch(e){}};
+ if(!document.documentElement.classList.contains('arrive')){$('.marque').addEventListener('click',()=>{try{sessionStorage.removeItem('capl1entre')}catch(e){}});return} // depuis l'accueil, le logo ramène à la page d'arrivée
  const q=new URLSearchParams(location.search).get('s'),s=q==='inf'||q==='tr'?'?s='+q:'',vers=x=>RAC+'classement/'+s+'#'+x;
  $$('[data-vers]',L).forEach(a=>a.href=vers(a.dataset.vers));
- $$('[data-sans]',L).forEach(a=>{a.href=RAC+s;a.addEventListener('click',()=>{try{localStorage.capl1sans=1}catch(e){}})});
- $('.coin').append(h('a',{class:'bouton entree',href:vers('connexion'),'data-mes':'Présentation : me connecter'},'Me connecter'));
+ $$('[data-sans]',L).forEach(a=>{a.href=RAC+s;a.addEventListener('click',()=>{try{localStorage.capl1sans=1}catch(e){}entre()})});
+ if(compte())$$('.actions',L).forEach(z=>z.replaceChildren(h('a',{class:'bouton fort',href:RAC,'data-mes':'Présentation : mon accueil',onclick:entre},'Aller à mon accueil')));
+ else $('.coin').append(h('a',{class:'bouton entree',href:vers('connexion'),'data-mes':'Présentation : me connecter'},'Me connecter'));
  // ---------- le lecteur : une scène est une liste [attente, geste] ; elle se joue trois fois puis reste sur sa dernière image
  const calme=matchMedia('(prefers-reduced-motion:reduce)').matches,attends=ms=>new Promise(r=>setTimeout(r,ms)),B=(t,...k)=>h('b',{},t,...k);
  const lecteur=(zone,faire)=>{let id=0,joue=false;const fin=()=>faire(zone).forEach(([,f])=>f());fin();
